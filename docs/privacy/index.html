@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What leaves your computer: Alternative Drive privacy</title>
+<meta name="description" content="What Alternative Drive sends, to whom, and how to keep it on your machine: screen frames, voice, accessibility text, Private mode, local speech and no telemetry.">
+<link rel="canonical" href="https://ashiqurrahmananik.github.io/alternative-drive/privacy/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Alternative Drive">
+<meta property="og:title" content="What leaves your computer: Alternative Drive privacy">
+<meta property="og:description" content="Frames, audio and accessibility text, per provider, and how to keep them on your machine.">
+<meta property="og:url" content="https://ashiqurrahmananik.github.io/alternative-drive/privacy/">
+<meta property="og:image" content="https://ashiqurrahmananik.github.io/alternative-drive/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../" aria-label="Alternative Drive home">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff9a6a"/><stop offset=".55" stop-color="#ff6a35"/><stop offset="1" stop-color="#e8532b"/></linearGradient></defs><rect x="3" y="3" width="58" height="58" rx="15" fill="url(#g)"/><g transform="rotate(40 32 32)"><path d="M32 11.5 L46.5 47 L32 38.6 L17.5 47 Z" fill="#fff"/></g></svg>
+      Alternative Drive
+    </a>
+    <nav aria-label="Main">
+      <a href="../#platforms">Platforms</a>
+      <a href="../#install">Install</a>
+      <a href="../privacy/" aria-current="page">Privacy</a>
+      <a class="nav-gh" href="https://github.com/ashiqurrahmananik/alternative-drive">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <article class="wrap">
+    <h1>What leaves your computer</h1>
+    <p class="lede">Alternative Drive runs locally. What it sends to a model is decided by the provider you pick and the mode you choose, and each client tells you before the first frame.</p>
+
+    <h2>What is sent to your model provider</h2>
+    <div class="table">
+      <table>
+        <thead><tr><th>Data</th><th>When</th><th>Where it goes</th></tr></thead>
+        <tbody>
+          <tr><th>Screen frames</th><td>While a task runs. Full screen by default, or only the chosen app in Private mode. Only changed frames are sent, downscaled to 1920 wide and JPEG encoded.</td><td>The planner provider you configured: OpenAI, Anthropic, Google Gemini, OpenRouter, Vercel AI Gateway, a local server (Ollama, LM Studio, vLLM) or your ChatGPT plan through the Codex CLI.</td></tr>
+          <tr><th>Accessibility text</th><td>In Private mode and background mode, from the bound target app only. Password fields and everything under them are never read.</td><td>The planner provider.</td></tr>
+          <tr><th>Your request</th><td>When you type it or hold the talk shortcut.</td><td>The planner provider, and the decision model for quick checks.</td></tr>
+          <tr><th>Voice</th><td>While you hold push to talk on macOS, or while Live mode is on. With local speech-to-text the audio never leaves your machine.</td><td>Your speech-to-text provider, or the Live provider in Live mode.</td></tr>
+          <tr><th>Confirmations and results</th><td>While a task runs.</td><td>Kept local. The decision of whether to ask you is made by the safety gate in code.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>What never leaves your computer</h2>
+    <ul>
+      <li>Your API keys, stored locally (login Keychain on macOS, the OS keyring or a private config file on Windows and Linux).</li>
+      <li>Run logs and replays: local JSONL files only.</li>
+      <li>App notes and settings.</li>
+      <li>Anything at all if you use a local model: point the planner at Ollama, LM Studio or vLLM on <code>127.0.0.1</code>.</li>
+    </ul>
+    <p>There is no telemetry, no analytics and no phone-home. The brain listens on loopback only (<code>ws://127.0.0.1:8765</code>); other agents on the same machine can reach it through <code>altdrive mcp</code>.</p>
+
+    <div class="note"><b>Private mode.</b> Limit capture and accessibility to the one app you pick. On every OS the client fails closed: if the bound window is gone, no frame is sent, and frames from any other app stop capture for good.</div>
+
+    <h2>Safety is enforced in code</h2>
+    <ul>
+      <li>Every action passes the same safety gate before the client runs it: rules, risk checks and confirmation before sending messages, deleting, buying or paying, or typing passwords.</li>
+      <li>Headless clients (Windows and Linux) deny confirmations unless you pass <code>--approve</code>.</li>
+      <li>Dry-run is the default everywhere. Drive mode needs explicit consent (<code>--mode drive --consent</code> on Windows and Linux, in-app consent on macOS).</li>
+      <li>Esc twice stops everything and releases any held key or button; touching the mouse or keyboard takes over.</li>
+    </ul>
+
+    <p><a href="../">Back to the overview</a></p>
+  </article>
+</main>
+
+<footer>
+  <nav class="wrap guides" aria-label="Guides"><a href="../windows/">For Windows</a> &middot; <a href="../linux/">For Linux</a> &middot; <a href="../macos/">For macOS</a> &middot; <a href="../privacy/">What leaves your computer</a></nav>
+  <div class="wrap">
+    <span>Alternative Drive is open source under the MIT license. A cross-platform fork of Freefall, not affiliated with OpenAI.</span>
+    <span><a href="https://github.com/ashiqurrahmananik/alternative-drive">GitHub</a> &middot; <a href="../llms.txt">llms.txt</a> &middot; <a href="../sitemap.xml">Sitemap</a></span>
+  </div>
+</footer>
+</body>
+</html>

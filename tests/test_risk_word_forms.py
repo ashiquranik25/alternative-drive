@@ -12,12 +12,12 @@ import asyncio
 
 import pytest
 
-from freefall.commands import parse_line
-from freefall.decide import base as q
-from freefall.decide.fake import FakeDecider
-from freefall.decide.local import LocalDecider, risky
-from freefall.elements import parse_table
-from freefall.safety.gate import SafetyGate
+from altdrive.commands import parse_line
+from altdrive.decide import base as q
+from altdrive.decide.fake import FakeDecider
+from altdrive.decide.local import LocalDecider, risky
+from altdrive.elements import parse_table
+from altdrive.safety.gate import SafetyGate
 
 from test_elements import payload
 
@@ -133,7 +133,7 @@ def test_word_forms_trigger_the_name_floor(name):
 
 
 # Longer words that only start like a risk word, and labels that name a
-# folder or a state rather than an action. A false match here makes Freefall
+# folder or a state rather than an action. A false match here makes AlternativeDrive
 # ask for ordinary clicks.
 @pytest.mark.parametrize(
     "text",

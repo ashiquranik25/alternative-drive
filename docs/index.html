@@ -3,20 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Freefall: the open-source alternative to OpenAI Skydive</title>
-<meta name="description" content="Freefall is a free, open-source (MIT) alternative to OpenAI Skydive for macOS. Talk to your computer and it sees the screen and clicks, types and scrolls in your apps, with any model: OpenAI, Anthropic, Gemini, OpenRouter or a local model.">
-<link rel="canonical" href="https://walidboulanouar.github.io/freefall/">
+<title>Alternative Drive: the open-source voice and screen agent for Windows, Linux and macOS</title>
+<meta name="description" content="Alternative Drive is a free, open-source (MIT) voice-and-screen computer-use agent for Windows, Linux and macOS. Talk or type, and it sees the screen and clicks, types and scrolls in your apps, with any model: OpenAI, Anthropic, Gemini, OpenRouter, Ollama or a local model.">
+<link rel="canonical" href="https://ashiqurrahmananik.github.io/alternative-drive/">
 <meta name="robots" content="index, follow">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Freefall">
-<meta property="og:title" content="Freefall: the open-source alternative to OpenAI Skydive">
-<meta property="og:description" content="Talk to your computer. Freefall sees the screen and acts in your apps. Free, MIT, any model, macOS 14+.">
-<meta property="og:url" content="https://walidboulanouar.github.io/freefall/">
-<meta property="og:image" content="https://walidboulanouar.github.io/freefall/og.png">
+<meta property="og:site_name" content="Alternative Drive">
+<meta property="og:title" content="Alternative Drive: the open-source voice and screen agent for Windows, Linux and macOS">
+<meta property="og:description" content="Talk to your computer. Alternative Drive sees the screen and acts in your apps. Free, MIT, any model, Windows, Linux and macOS.">
+<meta property="og:url" content="https://ashiqurrahmananik.github.io/alternative-drive/">
+<meta property="og:image" content="https://ashiqurrahmananik.github.io/alternative-drive/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://walidboulanouar.github.io/freefall/og.png">
+<meta name="twitter:title" content="Alternative Drive: the open-source voice and screen agent for Windows, Linux and macOS">
+<meta name="twitter:description" content="Free, MIT, any model. Sees the screen and clicks, types and scrolls in your apps on Windows, Linux and macOS.">
+<meta name="twitter:image" content="https://ashiqurrahmananik.github.io/alternative-drive/og.png">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
 <script type="application/ld+json">
@@ -25,34 +27,36 @@
   "@graph": [
     {
       "@type": "SoftwareApplication",
-      "@id": "https://walidboulanouar.github.io/freefall/#app",
-      "name": "Freefall",
-      "description": "Open-source alternative to OpenAI Skydive. You talk to your computer and it sees the screen and acts (clicks, types, scrolls) in your apps. Works with OpenAI, Anthropic, Google Gemini, OpenRouter or a local model (Ollama, LM Studio).",
-      "url": "https://walidboulanouar.github.io/freefall/",
-      "sameAs": ["https://github.com/walidboulanouar/freefall"],
-      "downloadUrl": "https://github.com/walidboulanouar/freefall",
+      "@id": "https://ashiqurrahmananik.github.io/alternative-drive/#app",
+      "name": "Alternative Drive",
+      "description": "Open-source voice-and-screen computer-use agent for Windows, Linux and macOS. You talk or type and it sees the screen and acts (clicks, types, scrolls) in your apps. Works with OpenAI, Anthropic, Google Gemini, OpenRouter or a local model (Ollama, LM Studio).",
+      "url": "https://ashiqurrahmananik.github.io/alternative-drive/",
+      "sameAs": ["https://github.com/ashiqurrahmananik/alternative-drive"],
+      "downloadUrl": "https://github.com/ashiqurrahmananik/alternative-drive",
       "applicationCategory": "UtilitiesApplication",
-      "operatingSystem": "macOS 14 or later",
+      "operatingSystem": "Windows 10 or later, Linux (X11 and Wayland), macOS 14 or later",
       "license": "https://opensource.org/licenses/MIT",
       "isAccessibleForFree": true,
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
       "featureList": [
-        "Voice and text control of your Mac",
+        "Voice and text control on Windows, Linux and macOS",
         "Sees the screen and clicks, types and scrolls in your apps",
         "Any model: OpenAI, Anthropic, Google Gemini, OpenRouter, Ollama, LM Studio",
         "Background mode: acts inside an app without moving your mouse pointer",
+        "Guide mode explains and points without acting; dry-run plans without touching anything",
+        "Drive mode behind explicit consent",
         "MCP server so Claude Code, Codex and Cursor can drive it",
-        "Confirmation before sending messages, deleting, buying or paying, enforced in code on your Mac",
+        "Confirmation before sending messages, deleting, buying or paying, enforced in code",
         "Press Esc twice to stop everything",
         "No telemetry"
       ],
-      "dateModified": "2026-12-15"
+      "dateModified": "2026-12-16"
     },
     {
       "@type": "WebSite",
-      "@id": "https://walidboulanouar.github.io/freefall/#site",
-      "name": "Freefall",
-      "url": "https://walidboulanouar.github.io/freefall/"
+      "@id": "https://ashiqurrahmananik.github.io/alternative-drive/#site",
+      "name": "Alternative Drive",
+      "url": "https://ashiqurrahmananik.github.io/alternative-drive/"
     }
   ]
 }
@@ -61,91 +65,207 @@
 <body>
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="./" aria-label="Freefall home">
-      <img class="light" src="assets/freefall-logo-light.png" alt="Freefall" width="107" height="24">
-      <img class="dark" src="assets/freefall-logo-dark.png" alt="Freefall" width="107" height="24">
+    <a class="brand" href="./" aria-label="Alternative Drive home">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff9a6a"/><stop offset=".55" stop-color="#ff6a35"/><stop offset="1" stop-color="#e8532b"/></linearGradient></defs><rect x="3" y="3" width="58" height="58" rx="15" fill="url(#g)"/><path d="M32 13 L47 45 L32 37.5 L17 45 Z" fill="#fff"/></svg>
+      Alternative Drive
     </a>
     <nav aria-label="Main">
-      <a href="freefall-vs-openai-skydive/">Vs OpenAI Skydive</a>
-      <a href="best-openai-skydive-alternatives/">Alternatives</a>
-      <a href="what-leaves-your-computer/">Privacy</a>
-      <a class="nav-gh" href="https://github.com/walidboulanouar/freefall">GitHub</a>
+      <a href="#platforms">Platforms</a>
+      <a href="#install">Install</a>
+      <a href="privacy/">Privacy</a>
+      <a class="nav-gh" href="https://github.com/ashiqurrahmananik/alternative-drive">GitHub</a>
     </nav>
   </div>
 </header>
 
 <main>
   <section class="hero wrap">
-    <h1>The open-source alternative to OpenAI Skydive</h1>
-    <p class="lede">Talk to your Mac. Freefall sees the screen and clicks, types and scrolls in your apps, with any model you choose.</p>
-    <a class="btn" href="https://github.com/walidboulanouar/freefall">
-      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.94 5.96 6.56.95-4.75 4.63 1.12 6.54L12 17.5l-5.87 3.08 1.12-6.54L2.5 9.41l6.56-.95z"/></svg>
-      Star on GitHub
-    </a>
-    <p class="stars"><a href="https://github.com/walidboulanouar/freefall/stargazers">1,200+ GitHub stars in its first day</a>&nbsp;(as of 15 Dec 2026)</p>
+    <div class="eyebrow">Open source &middot; MIT &middot; Any model</div>
+    <h1>Talk to your computer. It drives.</h1>
+    <p class="lede">Alternative Drive is a voice-and-screen computer-use agent for <b>Windows</b>, <b>Linux</b> and <b>macOS</b>. Say or type what you want, and it sees the screen and clicks, types and scrolls in your apps, with any model you choose.</p>
+    <div class="cta-row">
+      <a class="btn" href="#install">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 20h16"/></svg>
+        Install for your OS
+      </a>
+      <a class="btn ghost" href="https://github.com/ashiqurrahmananik/alternative-drive">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.94 5.96 6.56.95-4.75 4.63 1.12 6.54L12 17.5l-5.87 3.08 1.12-6.54L2.5 9.41l6.56-.95z"/></svg>
+        View on GitHub
+      </a>
+    </div>
+    <p class="platforms-line">
+      <span><i class="dot"></i>Windows 10+</span>
+      <span><i class="dot"></i>Linux &middot; X11 &amp; Wayland</span>
+      <span><i class="dot"></i>macOS 14+</span>
+    </p>
+
     <div class="hero-media">
-      <img src="assets/freefall-hook-talk-small.gif" alt="Freefall in motion: you say what you want, and the Freefall companion flies to the right spot on the screen and does it." width="600" height="600" loading="eager">
+      <div class="term" role="img" aria-label="Terminal example: you ask Alternative Drive to find the invoice in the open spreadsheet and export it as PDF; the planner replies one command per line and the safety gate asks before anything risky.">
+        <div class="term-bar"><i></i><i></i><i></i><span>altdrive &mdash; dry run</span></div>
+<pre><span class="p">you ▸</span> find the invoice row in the open spreadsheet and export it as PDF
+
+<span class="b">plan ▸</span> <span class="y">press</span> ctrl+f
+       <span class="y">type</span> Invoice #2041
+       <span class="y">press</span> escape
+       <span class="y">click</span> File menu
+       <span class="y">click</span> Export as PDF      <span class="d">← asks first: this saves a file</span>
+<span class="d">dry run: 5 steps planned, nothing was touched.</span></pre>
+      </div>
     </div>
   </section>
 
-  <section class="wrap">
-    <h2 id="install">Install</h2>
-    <p>You need macOS 14 or later, the Command Line Tools and Python 3.11+ (or <a href="https://docs.astral.sh/uv/">uv</a>). Xcode is not needed.</p>
-<pre><code><span class="c"># 1. Command Line Tools, if you do not have them</span>
-xcode-select --install
+  <section class="wrap" id="platforms">
+    <h2>One brain. A native client on every OS.</h2>
+    <p class="section-lede">The planner, decision model, safety gate, MCP server and Live mode live in one Python brain that runs anywhere. Each OS has its own client that captures the screen, reads accessibility and acts with native APIs.</p>
+    <div class="grid three">
+      <div class="card">
+        <span class="os">Windows 10+</span>
+        <h3>Native Windows client</h3>
+        <p>Rust client: Windows.Graphics.Capture, UI Automation, background input without moving your pointer, SendInput for drive mode, low-level hooks for Esc twice and takeover.</p>
+        <ul>
+          <li>Dry-run, guide, background and consented drive</li>
+          <li>Private mode binds one app instance</li>
+          <li>MSI packaging script included</li>
+        </ul>
+        <a class="more" href="windows/">Windows guide &rarr;</a>
+      </div>
+      <div class="card">
+        <span class="os">Linux &middot; X11 &amp; Wayland</span>
+        <h3>Native Linux client</h3>
+        <p>Rust client: X11 Composite capture, AT-SPI over D-Bus, XTest for drive mode and XInput2 for Esc twice. On Wayland: ScreenCast and RemoteDesktop portals with PipeWire.</p>
+        <ul>
+          <li>Dry-run, guide, background and consented drive</li>
+          <li>AppImage packaging script included</li>
+          <li>GNOME, KDE and wlroots desktops with portals</li>
+        </ul>
+        <a class="more" href="linux/">Linux guide &rarr;</a>
+      </div>
+      <div class="card">
+        <span class="os">macOS 14+</span>
+        <h3>macOS menu-bar app</h3>
+        <p>SwiftUI app with push-to-talk, an on-screen companion that shows where it is about to act, and Dry-run, Background, Drive and Guide modes.</p>
+        <ul>
+          <li>ScreenCaptureKit capture, Accessibility and CGEvent</li>
+          <li>On-device speech-to-text and spoken replies</li>
+          <li>Onboarding, Keychain storage, dry run by default</li>
+        </ul>
+        <a class="more" href="macos/">macOS guide &rarr;</a>
+      </div>
+    </div>
 
-<span class="c"># 2. Get Freefall and build it (Python brain + Freefall.app)</span>
-git clone https://github.com/walidboulanouar/freefall
-cd freefall
+    <h2>Four modes, from watching to driving</h2>
+    <p class="section-lede">Every client starts in the safe mode. Acting always passes through the same safety gate, and Esc twice stops everything at once.</p>
+    <div class="modes">
+      <div class="mode"><b>Dry-run</b><span>Plans every step and shows where it would act. Touches nothing. Default everywhere.</span></div>
+      <div class="mode"><b>Guide</b><span>Explains, points and draws on screen. Never posts input.</span></div>
+      <div class="mode"><b>Background</b><span>Acts inside the chosen app through accessibility APIs while your pointer stays put.</span></div>
+      <div class="mode on"><b>Drive</b><span>Moves the real pointer and keyboard. Needs explicit consent in the client.</span></div>
+    </div>
+
+    <h2>How it works</h2>
+    <div class="flow">
+      <div class="step"><b>Screen + voice</b><span>Frames are captured only when the screen changes, downscaled and timestamped.</span></div>
+      <div class="step"><b>Planner model</b><span>Writes one command per line: click, type, press, drag, scroll, open.</span></div>
+      <div class="step hi"><b>Safety gate</b><span>Rules, risk checks and confirmation before sending, deleting, buying or paying.</span></div>
+      <div class="step"><b>Your OS</b><span>The native client runs each line and sends fresh frames back.</span></div>
+    </div>
+
+    <h2>Features</h2>
+    <ul class="features">
+      <li><b>Any model.</b> OpenAI, Anthropic, Google Gemini, OpenRouter, Ollama, LM Studio, vLLM or any OpenAI-compatible server. One <code>vendor:model</code> string picks the planner.</li>
+      <li><b>Safe by default.</b> Dry-run unless you choose otherwise. Confirmations for sending, deleting, paying and passwords are enforced in code, not left to the model.</li>
+      <li><b>Private mode.</b> Capture and accessibility read only the one app you pick; everything else stays black and unread. Password fields are never read.</li>
+      <li><b>Instant commands, no model.</b> "Scroll down", "next tab", "zoom in", "press ctrl+t", "click", "type hello", "open Safari" run in about a millisecond with no model call.</li>
+      <li><b>Streaming planner.</b> Each command line runs the moment the model finishes writing it, so you see progress while it thinks.</li>
+      <li><b>MCP server.</b> <code>altdrive mcp</code> lets other agents such as Claude Code, Codex or Cursor watch the screen, start tasks and send commands through the same gate.</li>
+      <li><b>Local speech.</b> Optional on-device speech-to-text and spoken replies keep your voice on your machine, with no key and no network.</li>
+      <li><b>No telemetry.</b> Runs are recorded to local JSONL only. <code>altdrive replay</code> prints the timing table for any run.</li>
+    </ul>
+  </section>
+
+  <section class="wrap" id="install">
+    <h2>Get started</h2>
+    <p class="section-lede">You need Git, Python 3.11+ (or <a href="https://docs.astral.sh/uv/">uv</a>) and, for the Windows and Linux clients, Rust 1.85+ via <a href="https://rustup.rs/">rustup</a>. Nothing is installed system-wide and no API key is needed to try the demo.</p>
+
+    <h3>Windows 10 or 11 <span class="muted small">(PowerShell)</span></h3>
+<pre><code><span class="c"># 1. Get the project</span>
+git clone https://github.com/ashiqurrahmananik/alternative-drive
+cd alternative-drive
+
+<span class="c"># 2. Python brain + Rust client (adds nothing to PATH)</span>
+.\scripts\install.ps1
+
+<span class="c"># 3. Try the demo dry run, then start the brain</span>
+.\.venv\Scripts\altdrive.exe run --provider fake:demo --decider local --text "show me a dry run"
+.\.venv\Scripts\altdrive.exe serve
+
+<span class="c"># 4. In a second terminal, drive it from the Windows client</span>
+.\clients\target\release\altdrive-windows.exe --text "open Notepad and type hello"</code></pre>
+
+    <h3>Linux <span class="muted small">(X11 or Wayland)</span></h3>
+<pre><code><span class="c"># 1. Get the project</span>
+git clone https://github.com/ashiqurrahmananik/alternative-drive
+cd alternative-drive
+
+<span class="c"># 2. Python brain + Rust client (release build)</span>
+scripts/install.sh
+
+<span class="c"># 3. Try the demo dry run, then start the brain</span>
+.venv/bin/altdrive run --provider fake:demo --decider local --text "show me a dry run"
+.venv/bin/altdrive serve
+
+<span class="c"># 4. In a second terminal, drive it from the Linux client</span>
+clients/target/release/altdrive-linux --text "open Files and go to Downloads"</code></pre>
+
+    <h3>macOS 14 or later</h3>
+<pre><code><span class="c"># 1. Get the project and build brain + Alternative Drive.app</span>
+git clone https://github.com/ashiqurrahmananik/alternative-drive
+cd alternative-drive
 make app
 
-<span class="c"># 3. Open it</span>
-open app/build/Freefall.app</code></pre>
-    <p>Onboarding asks for three macOS permissions, lets you pick a model and paste its key (saved in your login Keychain), then runs a dry run that shows where it would click and clicks nothing. No key yet? Pick <b>Demo</b>, a scripted model that needs no key and no network.</p>
+<span class="c"># 2. Open the app</span>
+open app/build/AlternativeDrive.app</code></pre>
 
-    <h2>Why Freefall</h2>
-    <ul>
-      <li><b>Any model.</b> OpenAI, Anthropic, Google Gemini, OpenRouter, or a local model with Ollama or LM Studio. OpenAI Skydive works only with OpenAI's model.</li>
-      <li><b>Free.</b> MIT licensed. You pay only your own model API usage, or nothing with a local model. Skydive needs a ChatGPT Pro plan ($100+ a month) or a Business Premium seat.</li>
-      <li><b>Background mode.</b> Acts inside an app without moving your mouse pointer, so you keep working.</li>
-      <li><b>Safety checks in code.</b> A confirmation before sending messages, deleting, buying or paying is enforced on your Mac, not left to the model. Press Esc twice to stop everything.</li>
-      <li><b>You know what it sends.</b> Freefall shows what it sends and to which model, you can limit capture to the one app you pick, and there is no telemetry. <a href="what-leaves-your-computer/">What leaves your computer</a>.</li>
-      <li><b>Other agents can drive it.</b> An MCP server lets Claude Code, Codex and Cursor use it.</li>
-      <li><b>Tested.</b> Over 300 automated tests; dependencies pinned to exact versions.</li>
-    </ul>
+    <p class="note"><b>No key yet?</b> Pick <b>Demo</b> in the app or pass <code>--provider fake:demo</code> on the command line: a scripted model that needs no key and no network. Everything above starts in dry-run mode and clicks nothing.</p>
 
-    <h2>Since launch</h2>
-    <p class="muted small">As of 15 Dec 2026.</p>
-    <ul class="facts">
-      <li><b>1,200+ stars</b>on GitHub in its first day</li>
-      <li><b>190+ forks</b>in its first day</li>
-      <li><b>50+ pull requests</b>from the community</li>
-      <li><b>330,000+ views</b>on the launch post on X</li>
-    </ul>
-    <p>Freefall was built in about 30 minutes on launch night, using Skydive itself. It runs on macOS 14 or later today; Windows and Linux are in preview (<a href="https://github.com/walidboulanouar/freefall/releases">releases</a>).</p>
+    <h2>What you can say</h2>
+    <div class="table">
+      <table>
+        <thead><tr><th>Mode</th><th>Windows client</th><th>Linux client</th><th>macOS app</th></tr></thead>
+        <tbody>
+          <tr><th>Dry-run (default)</th><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+          <tr><th>Guide (explain, point, draw)</th><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+          <tr><th>Background (no pointer movement)</th><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+          <tr><th>Drive (real pointer and keyboard)</th><td>With <code>--consent</code></td><td>With <code>--consent</code></td><td>With in-app consent</td></tr>
+          <tr><th>Voice input</th><td>Text now; brain supports WAV and mic</td><td>Text now; brain supports WAV and mic</td><td>Push to talk</td></tr>
+        </tbody>
+      </table>
+    </div>
 
     <h2>Read next</h2>
     <ul class="links">
-      <li><a href="best-openai-skydive-alternatives/">Best OpenAI Skydive alternatives</a><br><span class="muted small">Verdict, comparison table and FAQ, dated 15 Dec 2026.</span></li>
-      <li><a href="freefall-vs-openai-skydive/">Freefall vs OpenAI Skydive</a><br><span class="muted small">Models, price, platforms, region limits and safety, side by side.</span></li>
-      <li><a href="freefall-vs-opensky/">Freefall vs Opensky</a><br><span class="muted small">The two open-source OpenAI Skydive alternatives, compared.</span></li>
-      <li><a href="openai-skydive-alternative-windows/">OpenAI Skydive alternative for Windows</a> and <a href="openai-skydive-alternative-linux/">for Linux</a><br><span class="muted small">What runs there today. Freefall runs on macOS, with Windows and Linux in preview.</span></li>
-      <li><a href="openai-skydive-alternative-france-eu/">OpenAI Skydive alternative in France and the EU</a><br><span class="muted small">No Business Premium seat needed, and data can stay on your Mac.</span></li>
-      <li><a href="what-leaves-your-computer/">What leaves your computer</a><br><span class="muted small">Frames, audio and accessibility text, per provider.</span></li>
+      <li><a href="windows/">Alternative Drive for Windows</a><br><span class="muted small">Requirements, install, modes and what runs where.</span></li>
+      <li><a href="linux/">Alternative Drive for Linux</a><br><span class="muted small">X11 and Wayland support, portals, AppImage packaging.</span></li>
+      <li><a href="macos/">Alternative Drive for macOS</a><br><span class="muted small">Menu-bar app, permissions, on-device speech and the CLI.</span></li>
+      <li><a href="privacy/">What leaves your computer</a><br><span class="muted small">Frames, audio and accessibility text, per provider.</span></li>
     </ul>
 
-    <div class="cta">
-      <p>If Freefall is useful to you, star it on GitHub. It helps other people find it.</p>
-      <a class="btn" href="https://github.com/walidboulanouar/freefall">Star on GitHub</a>
+    <div class="cta-box cta">
+      <h2>Free and open source under the MIT license.</h2>
+      <p>If Alternative Drive is useful to you, star it on GitHub or buy me a coffee. It helps other people find it.</p>
+      <div class="cta-row">
+        <a class="btn" href="https://github.com/ashiqurrahmananik/alternative-drive">Star on GitHub</a>
+        <a class="btn ghost" href="https://buymeacoffee.com/ashiquranik">&#9749; Buy Me a Coffee</a>
+      </div>
     </div>
   </section>
 </main>
 
 <footer>
-  <nav class="wrap guides" aria-label="Guides"><a href="best-openai-skydive-alternatives/">Best OpenAI Skydive alternatives</a> · <a href="freefall-vs-openai-skydive/">Freefall vs OpenAI Skydive</a> · <a href="freefall-vs-opensky/">Freefall vs Opensky</a> · <a href="openai-skydive-alternative-windows/">For Windows</a> · <a href="openai-skydive-alternative-linux/">For Linux</a> · <a href="openai-skydive-alternative-france-eu/">France and the EU</a> · <a href="what-leaves-your-computer/">What leaves your computer</a></nav>
+  <nav class="wrap guides" aria-label="Guides"><a href="windows/">For Windows</a> &middot; <a href="linux/">For Linux</a> &middot; <a href="macos/">For macOS</a> &middot; <a href="privacy/">What leaves your computer</a></nav>
   <div class="wrap">
-    <span>Freefall is open source under the MIT license. Not affiliated with OpenAI.</span>
-    <span><a href="https://github.com/walidboulanouar/freefall">GitHub</a> · <a href="llms.txt">llms.txt</a> · <a href="sitemap.xml">Sitemap</a></span>
+    <span>Alternative Drive is open source under the MIT license. A cross-platform fork of Freefall, not affiliated with OpenAI.</span>
+    <span><a href="https://github.com/ashiqurrahmananik/alternative-drive">GitHub</a> &middot; <a href="https://buymeacoffee.com/ashiquranik">Buy Me a Coffee</a> &middot; <a href="llms.txt">llms.txt</a> &middot; <a href="sitemap.xml">Sitemap</a></span>
   </div>
 </footer>
 </body>

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alternative Drive for macOS: open-source voice and screen agent</title>
+<meta name="description" content="Install and run Alternative Drive on macOS 14 or later: a free, MIT voice-and-screen computer-use agent with a native menu-bar app, push to talk, dry-run by default, Background, Drive and Guide modes.">
+<link rel="canonical" href="https://ashiqurrahmananik.github.io/alternative-drive/macos/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Alternative Drive">
+<meta property="og:title" content="Alternative Drive for macOS">
+<meta property="og:description" content="The open-source voice and screen agent on macOS 14+. Menu-bar app, on-device speech, dry-run by default.">
+<meta property="og:url" content="https://ashiqurrahmananik.github.io/alternative-drive/macos/">
+<meta property="og:image" content="https://ashiqurrahmananik.github.io/alternative-drive/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../" aria-label="Alternative Drive home">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff9a6a"/><stop offset=".55" stop-color="#ff6a35"/><stop offset="1" stop-color="#e8532b"/></linearGradient></defs><rect x="3" y="3" width="58" height="58" rx="15" fill="url(#g)"/><g transform="rotate(40 32 32)"><path d="M32 11.5 L46.5 47 L32 38.6 L17.5 47 Z" fill="#fff"/></g></svg>
+      Alternative Drive
+    </a>
+    <nav aria-label="Main">
+      <a href="../#platforms">Platforms</a>
+      <a href="../#install">Install</a>
+      <a href="../privacy/">Privacy</a>
+      <a class="nav-gh" href="https://github.com/ashiqurrahmananik/alternative-drive">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <article class="wrap">
+    <h1>Alternative Drive for macOS</h1>
+    <p class="lede">A free, open-source (MIT) voice-and-screen computer-use agent for macOS 14 or later. A menu-bar app with push to talk, an on-screen companion that shows where it is about to act, and a Python brain that runs on your Mac.</p>
+
+    <div class="verdict">
+      <strong>The short version</strong>
+      <p>Install the Command Line Tools and Python 3.11+ (or uv), run <code>make app</code>, and open <code>app/build/AlternativeDrive.app</code>. Onboarding asks for three permissions, lets you pick a model and runs a dry run that clicks nothing.</p>
+    </div>
+
+    <h2>Requirements</h2>
+    <ul>
+      <li>macOS 14 Sonoma or later (Apple silicon or Intel).</li>
+      <li>Command Line Tools (<code>xcode-select --install</code>): Swift 6, no full Xcode needed.</li>
+      <li>Python 3.11 or newer, or <a href="https://docs.astral.sh/uv/">uv</a> to fetch it for you.</li>
+    </ul>
+
+    <h2>Install from source</h2>
+<pre><code>git clone https://github.com/ashiqurrahmananik/alternative-drive
+cd alternative-drive
+make app                      <span class="c"># Python brain in .venv + AlternativeDrive.app</span>
+open app/build/AlternativeDrive.app</code></pre>
+    <p>Or run <code>scripts/install.sh</code> directly: <code>--debug</code> builds faster, <code>--brain</code> installs only the Python brain, <code>--open</code> opens the app when done.</p>
+
+    <h2>Terminal only, no app</h2>
+<pre><code>make demo                     <span class="c"># scripted dry run, no key needed</span>
+make doctor                   <span class="c"># what is missing and how to fix it, in plain words</span>
+make brain                    <span class="c"># the brain alone on ws://127.0.0.1:8765</span>
+
+<span class="c"># or with the CLI directly</span>
+.venv/bin/altdrive run --provider fake:demo --decider local --text "show me a dry run"</code></pre>
+
+    <h2>Modes</h2>
+    <ul>
+      <li><b>Dry-run.</b> Plans every step on your real screen and shows where it would act. Clicks nothing. Default.</li>
+      <li><b>Guide.</b> Explains, points and draws on screen, never posts input.</li>
+      <li><b>Background.</b> Works inside the bound app while your pointer stays put.</li>
+      <li><b>Drive.</b> Acts with the real pointer and keyboard once you give consent in the app.</li>
+    </ul>
+    <p><b>Esc twice</b> (or the talk shortcut) stops everything at once; touching the mouse or keyboard pauses the agent.</p>
+
+    <h2>macOS app features</h2>
+    <ul>
+      <li>Push to talk (hold the talk shortcut, <kbd>^Space</kbd> by default) and partial transcripts; Live mode with a realtime model.</li>
+      <li>ScreenCaptureKit capture that sends only changed frames, downscaled and timestamped; Retina and multi-display aware.</li>
+      <li>Voice that stays on your Mac: local Whisper speech-to-text and on-device spoken replies, no key and no network.</li>
+      <li>Keys saved in your login Keychain; Private mode captures and reads only the app you pick.</li>
+      <li>On-device speech model management from Settings or <code>altdrive speech-model</code>.</li>
+    </ul>
+
+    <h2>Build and test</h2>
+<pre><code>make test-macos               <span class="c"># Swift tests</span>
+make test-brain               <span class="c"># Python tests</span>
+make test-all                 <span class="c"># brain, macOS, Windows and Linux clients, protocol</span>
+make dmg                      <span class="c"># dist/AlternativeDrive.dmg with the brain inside</span></code></pre>
+
+    <p><a href="../">Back to the overview</a> &middot; <a href="../windows/">Windows guide</a> &middot; <a href="../linux/">Linux guide</a></p>
+  </article>
+</main>
+
+<footer>
+  <nav class="wrap guides" aria-label="Guides"><a href="../windows/">For Windows</a> &middot; <a href="../linux/">For Linux</a> &middot; <a href="../macos/">For macOS</a> &middot; <a href="../privacy/">What leaves your computer</a></nav>
+  <div class="wrap">
+    <span>Alternative Drive is open source under the MIT license. A cross-platform fork of Freefall, not affiliated with OpenAI.</span>
+    <span><a href="https://github.com/ashiqurrahmananik/alternative-drive">GitHub</a> &middot; <a href="../llms.txt">llms.txt</a> &middot; <a href="../sitemap.xml">Sitemap</a></span>
+  </div>
+</footer>
+</body>
+</html>

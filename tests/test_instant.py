@@ -13,12 +13,12 @@ from io import BytesIO
 import pytest
 from PIL import Image
 
-from freefall import instant
-from freefall.commands import Command, Rejected, parse_line
-from freefall.config import Config
-from freefall.safety.gate import SafetyGate
-from freefall.server import Hub
-from freefall.server.session import HEADER
+from altdrive import instant
+from altdrive.commands import Command, Rejected, parse_line
+from altdrive.config import Config
+from altdrive.safety.gate import SafetyGate
+from altdrive.server import Hub
+from altdrive.server.session import HEADER
 from brain_host import as_brain_host
 from ws_test_server import socket_dir, ws_connection
 
@@ -263,7 +263,7 @@ class NoNetwork:
         monkeypatch.setattr(socket.socket, "connect", connect)
         monkeypatch.setattr(socket.socket, "connect_ex", connect_ex)
         monkeypatch.setattr(socket, "getaddrinfo", getaddrinfo)
-        monkeypatch.setattr("freefall.server.session.get_provider", no_model)
+        monkeypatch.setattr("altdrive.server.session.get_provider", no_model)
 
 
 @asynccontextmanager
@@ -446,7 +446,7 @@ def test_unmatched_text_still_goes_to_the_model(monkeypatch):
         built.append(args[0])
         return Planner()
 
-    monkeypatch.setattr("freefall.server.session.get_provider", provider)
+    monkeypatch.setattr("altdrive.server.session.get_provider", provider)
 
     async def run():
         async with client("dry-run", decider="fake") as (ws, s):

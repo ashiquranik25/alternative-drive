@@ -1,14 +1,16 @@
 //! The command line both client binaries share.
 //!
 //! ```text
-//! freefall-windows --fake [--brain ws://127.0.0.1:8765/v1/session] [--text "..."]
-//!                  [--mode dry-run|background|drive] [--private NAME] [--seconds N]
+//! altdrive-windows --fake [--brain ws://127.0.0.1:8765/v1/session] [--text "..."]
+//!                  [--mode dry-run|guide|background|drive] [--consent] [--approve]
+//!                  [--private NAME] [--seconds N]
 //! ```
 //!
 //! Dry-run is the default. `--fake` uses the fake backends (fixture frame,
 //! scripted accessibility tree, input recorder): nothing on this machine is
-//! captured or touched. Without `--fake` the OS backends are used once they
-//! exist. A headless client denies every confirmation.
+//! captured or touched. Without `--fake` the OS backends are used. A headless
+//! client denies every confirmation unless `--approve` is passed, and drive
+//! mode (real pointer and keyboard) is refused unless `--consent` is passed.
 
 use std::time::{Duration, Instant};
 
@@ -16,6 +18,7 @@ use crate::backend::Backends;
 use crate::fakes;
 use crate::privacy::{CaptureScope, TargetBinding};
 use crate::protocol::{BrainEvent, DEFAULT_BRAIN_URL, Mode};
+use crate::safety::ConfirmPolicy;
 use crate::session::{Client, ClientConfig, UserMonitor};
 use crate::transport::{Transport, WsTransport};
 
@@ -27,6 +30,11 @@ pub struct Args {
     pub private: Option<String>,
     pub fake: bool,
     pub seconds: u64,
+    /// `--consent`: the user explicitly allows drive mode to post real input.
+    pub consent: bool,
+    /// `--approve`: approve the confirmations the brain asks for (send,
+    /// delete, pay, passwords). Without it a headless run denies them all.
+    pub approve: bool,
 }
 
 pub fn parse_args(args: &[String]) -> Result<Args, String> {
@@ -37,6 +45,8 @@ pub fn parse_args(args: &[String]) -> Result<Args, String> {
         private: None,
         fake: false,
         seconds: 30,
+        consent: false,
+        approve: false,
     };
     let mut it = args.iter();
     while let Some(flag) = it.next() {
@@ -44,24 +54,21 @@ pub fn parse_args(args: &[String]) -> Result<Args, String> {
         match flag.as_str() {
             "--brain" => a.brain = value()?,
             "--text" => a.text = Some(value()?),
-            "--mode" => a.mode = Mode::parse(&value()?).ok_or("mode is dry-run, background, guide or drive")?,
+            "--mode" => a.mode = Mode::parse(&value()?).ok_or("mode is dry-run, guide, background or drive")?,
             "--private" => a.private = Some(value()?),
             "--seconds" => a.seconds = value()?.parse().map_err(|_| "seconds must be a number")?,
             "--fake" => a.fake = true,
+            "--consent" => a.consent = true,
+            "--approve" => a.approve = true,
             "--help" | "-h" => return Err(USAGE.into()),
             other => return Err(format!("unknown argument {other}\n{USAGE}")),
         }
     }
-    // TODO(drive): drive stays refused until (1) a consent flow exists and
-    // (2) the drive fixes from the #55 review have run on a real Windows
-    // desktop: held keys left out of the modifier guard and released on Esc
-    // twice, takeover, a cut-short SendInput and exit (plan::Held,
-    // Input::release_all, Client's Drop); takeover firing while a batch runs
-    // (Client::poll_user before every command); drive points and keys
-    // refused outside the target in Private mode (keys::require_on_target).
-    // All are built and tested with fakes; none has run on Windows yet.
-    if a.mode == Mode::Drive {
-        return Err("drive mode needs the app's consent flow, which this headless client does not have".into());
+    // Drive mode posts real pointer and keyboard input, so it stays refused
+    // until the user opts in on this run with --consent. Background, guide and
+    // dry-run never need it, and an unknown/omitted mode stays dry-run.
+    if a.mode == Mode::Drive && !a.consent {
+        return Err("drive mode posts real input: pass --consent to confirm you want this run to drive the pointer and keyboard".into());
     }
     if a.text.as_ref().is_some_and(|text| text.trim().is_empty()) {
         return Err("--text needs a non-empty request".into());
@@ -70,7 +77,7 @@ pub fn parse_args(args: &[String]) -> Result<Args, String> {
 }
 
 pub const USAGE: &str =
-    "usage: --fake [--brain URL] [--text TEXT] [--mode dry-run|background|guide] [--private NAME] [--seconds N]";
+    "usage: [--fake] [--brain URL] [--text TEXT] [--mode dry-run|guide|background|drive] [--consent] [--approve] [--private NAME] [--seconds N]";
 
 /// The fake app instance `--private` binds to in fake runs.
 pub const FAKE_TARGET: TargetBinding = TargetBinding {
@@ -167,6 +174,8 @@ pub fn run_with_output(
     }
     let mut cfg = ClientConfig::new(client_name);
     cfg.mode = a.mode;
+    cfg.drive_consent = a.mode == Mode::Drive && a.consent;
+    cfg.confirm = if a.approve { ConfirmPolicy::Approve } else { ConfirmPolicy::Deny };
     if let Some(name) = &a.private {
         cfg.scope = CaptureScope::Private {
             display: 1,
@@ -312,8 +321,12 @@ mod tests {
             (Mode::DryRun, true, DEFAULT_BRAIN_URL)
         );
         assert!(parse_args(&s(&["--text", "  "])).is_err());
+        // Drive posts real input: refused unless the user opts in with --consent.
         assert!(parse_args(&s(&["--mode", "drive"])).is_err());
-        assert!(parse_args(&s(&["--mode"])).is_err());
+        let drive = parse_args(&s(&["--mode", "drive", "--consent"])).unwrap();
+        assert_eq!((drive.mode, drive.consent, drive.approve), (Mode::Drive, true, false));
+        assert_eq!(parse_args(&s(&["--approve"])).unwrap().approve, true);
+        assert_eq!(parse_args(&s(&["--mode"])).is_err(), true);
         assert!(parse_args(&s(&["--bogus"])).is_err());
         assert_eq!(
             parse_args(&s(&["--mode", "background", "--private", "FixtureApp"]))

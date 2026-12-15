@@ -10,10 +10,10 @@ import asyncio
 
 import pytest
 
-from freefall.act.executor import ExecResult
-from freefall.config import Config
-from freefall.decide import get_decider
-from freefall.point.dexter import PointResult
+from altdrive.act.executor import ExecResult
+from altdrive.config import Config
+from altdrive.decide import get_decider
+from altdrive.point.dexter import PointResult
 
 from test_brain import make
 

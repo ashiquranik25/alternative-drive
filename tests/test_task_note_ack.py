@@ -6,9 +6,9 @@ from unittest.mock import AsyncMock
 
 import pytest
 
-from freefall.config import Config
-from freefall.server.session import Session
-from freefall.types import Frame
+from altdrive.config import Config
+from altdrive.server.session import Session
+from altdrive.types import Frame
 
 
 @asynccontextmanager

@@ -15,12 +15,12 @@ import pytest
 
 from brain_host import as_brain_host
 
-from freefall.commands import parse_line
-from freefall.config import Config
-from freefall.decide.fake import FakeDecider
-from freefall.safety.gate import SafetyGate
-from freefall.server.dispatch import WireGate
-from freefall.server.session import Session
+from altdrive.commands import parse_line
+from altdrive.config import Config
+from altdrive.decide.fake import FakeDecider
+from altdrive.safety.gate import SafetyGate
+from altdrive.server.dispatch import WireGate
+from altdrive.server.session import Session
 
 MAC_SPLITS = [
     # public #332's own cases

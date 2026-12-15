@@ -1,4 +1,4 @@
-# Freefall clients for Windows and Linux
+# Alternative Drive clients for Windows and Linux
 
 Rust workspace: `core` (shared, OS-neutral), `windows`, `linux`. The macOS
 client is the Swift package in `app/` (moving to `clients/macos/`). Layout,
@@ -22,23 +22,25 @@ Every test runs on any OS: the OS seams (`core/src/backend.rs`: capture,
 accessibility, input, process identity) have fakes (`core/src/fakes.rs`) that
 never capture the real screen or touch the real pointer or keyboard. The
 end-to-end tests start the brain with the scripted fake model
-(`scripts/fake_brain.py`, loopback only, no key) when `FREEFALL_PYTHON` points
+(`scripts/fake_brain.py`, loopback only, no key) when `ALTDRIVE_PYTHON` points
 at a Python with the brain installed; `make test-clients` sets it.
 
 Try a client against a local brain, with the fakes:
 
 ```
-cargo run --manifest-path clients/Cargo.toml -p freefall-linux -- --fake --text "show me a dry run"
+cargo run --manifest-path clients/Cargo.toml -p altdrive-linux -- --fake --text "show me a dry run"
 ```
 
 Modes: dry-run (the default), background, guide (explain, point and draw;
-the client refuses every acting command itself) and drive (needs the app's
-consent flow, so the headless binaries refuse it).
+the client refuses every acting command itself) and drive (real pointer and
+keyboard; the headless binaries refuse it unless you pass `--consent`).
+Confirmations (send, delete, pay, passwords) are denied unless you pass
+`--approve`.
 
 ## Linux client
 
 ```
-freefall-linux [--brain URL] [--text TEXT] [--mode dry-run|background|guide] [--private NAME|pid:N]
+altdrive-linux [--fake] [--brain URL] [--text TEXT] [--mode dry-run|guide|background|drive] [--consent] [--approve] [--private NAME|pid:N]
 ```
 
 | Part | X11 | Wayland |

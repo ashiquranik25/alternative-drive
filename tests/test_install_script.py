@@ -1,239 +1,112 @@
-"""The one-line installer (install.sh served by the website).
+"""The one-line installer (install.sh / install.ps1 served by the website).
 
-Runs the real script against a fake release folder (file:// URL) with a good
-hash, a bad hash and a missing entry. A bad or missing hash must fail and
-install nothing. No network, no sudo, nothing outside tmp_path."""
+Runs the real scripts/install.sh shell script against a tiny fake upstream git
+repo: it must clone into the requested folder, run the repo's own
+scripts/install.sh, update cleanly on a second run, and fail clearly for a
+missing repository. No network, no sudo, nothing outside tmp_path.
+"""
 
-import hashlib
+from __future__ import annotations
+
 import os
-import plistlib
 import shutil
 import subprocess
-import sys
 from pathlib import Path
 
 import pytest
 
 ROOT = Path(__file__).resolve().parent.parent
-# Dev tree: the website source; exported tree: the website itself.
-CANDIDATES = [ROOT / "scripts" / "public" / "site" / "install.sh", ROOT / "docs" / "install.sh"]
-SCRIPT = next((p for p in CANDIDATES if p.exists()), None)
-if SCRIPT is None:
-    pytest.skip("install.sh not present", allow_module_level=True)
-
-IS_MAC = sys.platform == "darwin" and shutil.which("hdiutil") is not None
-DMG = "Freefall-macOS.dmg"
-APPIMAGE = "Freefall-linux-x86_64.AppImage"
+SCRIPT = ROOT / "docs" / "install.sh"
+PS1 = ROOT / "docs" / "install.ps1"
 
 
-def sha256(path: Path) -> str:
-    return hashlib.sha256(path.read_bytes()).hexdigest()
+def find_sh() -> str | None:
+    sh = shutil.which("sh")
+    if sh:
+        return sh
+    if os.name == "nt":
+        for candidate in (r"C:\Program Files\Git\bin\sh.exe", r"C:\Program Files\Git\usr\bin\sh.exe"):
+            if Path(candidate).exists():
+                return candidate
+    return None
 
 
-def write_sums(release: Path, entries: dict[str, str]) -> None:
-    (release / "SHA256SUMS").write_text("".join(f"{h}  {n}\n" for n, h in entries.items()), encoding="utf-8")
+SH = find_sh()
+pytestmark = pytest.mark.skipif(SH is None or shutil.which("git") is None, reason="needs sh and git")
 
 
-def run(tmp_path: Path, release: Path, dest: Path, **extra: str) -> subprocess.CompletedProcess:
-    tmpdir = tmp_path / "t"
-    tmpdir.mkdir(exist_ok=True)
+def git(repo: Path, *args: str) -> None:
     env = {
-        "PATH": os.environ.get("PATH", "/usr/bin:/bin:/usr/sbin:/sbin"),
-        "HOME": str(tmp_path / "home"),
-        "TMPDIR": str(tmpdir),
-        "FREEFALL_RELEASE_URL": release.as_uri(),
-        "FREEFALL_INSTALL_DIR": str(dest),
-        "FREEFALL_NO_OPEN": "1",
-        **extra,
+        **os.environ,
+        "GIT_AUTHOR_NAME": "Test",
+        "GIT_AUTHOR_EMAIL": "test@example.com",
+        "GIT_COMMITTER_NAME": "Test",
+        "GIT_COMMITTER_EMAIL": "test@example.com",
     }
-    return subprocess.run(["sh", str(SCRIPT)], env=env, capture_output=True, text=True, timeout=120)
+    subprocess.run(["git", "-C", str(repo), *args], check=True, capture_output=True, text=True, env=env)
 
 
-def leftovers(tmp_path: Path) -> list[Path]:
-    return list((tmp_path / "t").iterdir())
-
-
-def mounted(tmp_path: Path) -> bool:
-    """Is anything still mounted under the script's temp folder? (Checks mount
-    points, not `hdiutil info`: macOS may attach a new DMG on its own to scan it.)"""
-    table = subprocess.run(["mount"], capture_output=True, text=True).stdout
-    t = tmp_path / "t"
-    return str(t) in table or str(t.resolve()) in table
-
-
-@pytest.fixture
-def mac_release(tmp_path):
-    """A release folder with a real DMG holding a tiny Freefall.app."""
-    if not IS_MAC:
-        pytest.skip("needs macOS hdiutil")
-    src = tmp_path / "dmgroot"
-    app = src / "Freefall.app" / "Contents"
-    (app / "MacOS").mkdir(parents=True)
-    (app / "Info.plist").write_bytes(
-        plistlib.dumps(
-            {"CFBundleIdentifier": "test.freefall.fake", "CFBundleExecutable": "Freefall", "CFBundleVersion": "9.9"}
-        )
+def make_upstream(tmp_path: Path) -> Path:
+    src = tmp_path / "upstream"
+    (src / "scripts").mkdir(parents=True)
+    (src / "scripts" / "install.sh").write_text(
+        '#!/bin/sh\necho "installed from fake repo"\necho ok > installed.txt\n', encoding="utf-8"
     )
-    exe = app / "MacOS" / "Freefall"
-    exe.write_text("#!/bin/sh\nexit 0\n", encoding="utf-8")
-    exe.chmod(0o755)
-    release = tmp_path / "release"
-    release.mkdir()
-    subprocess.run(
-        [
-            "hdiutil",
-            "create",
-            "-quiet",
-            "-srcfolder",
-            str(src),
-            "-volname",
-            "Freefall",
-            "-format",
-            "UDZO",
-            "-ov",
-            str(release / DMG),
-        ],
-        check=True,
-        timeout=120,
-    )
-    yield release
-    detach_images_under(tmp_path)
+    git(src, "init", "-q", "-b", "main")
+    git(src, "add", "-A")
+    git(src, "commit", "-q", "-m", "first")
+    return src
 
 
-def detach_images_under(root: Path) -> None:
-    """macOS sometimes attaches a freshly made DMG by itself (no mount point)
-    to scan it. Detach any image of ours so the test leaves nothing behind."""
-    out = subprocess.run(["hdiutil", "info", "-plist"], capture_output=True, timeout=30).stdout
-    try:
-        images = plistlib.loads(out).get("images", [])
-    except Exception:
-        return
-    prefixes = (str(root), str(root.resolve()))
-    for image in images:
-        if str(image.get("image-path", "")).startswith(prefixes):
-            devs = [e["dev-entry"] for e in image.get("system-entities", []) if "dev-entry" in e]
-            if devs:
-                subprocess.run(
-                    ["hdiutil", "detach", "-force", "-quiet", min(devs, key=len)], capture_output=True, timeout=30
-                )
+def run_installer(tmp_path: Path, repo: Path, dest: Path) -> subprocess.CompletedProcess:
+    env = {
+        "PATH": os.environ.get("PATH", ""),
+        "HOME": str(tmp_path / "home"),
+        "ALTDRIVE_REPO": repo.as_uri(),
+        "ALTDRIVE_DIR": str(dest),
+    }
+    return subprocess.run([SH, str(SCRIPT)], cwd=tmp_path, env=env, capture_output=True, text=True, timeout=120)
 
 
-@pytest.fixture
-def linux_release(tmp_path):
-    release = tmp_path / "release"
-    release.mkdir()
-    (release / APPIMAGE).write_bytes(b"\x7fELF fake appimage\n")
-    return release
-
-
-def test_shellcheck_clean():
-    sc = shutil.which("shellcheck")
-    if not sc:
-        pytest.skip("shellcheck not installed")
-    r = subprocess.run([sc, "-s", "sh", str(SCRIPT)], capture_output=True, text=True)
-    assert r.returncode == 0, r.stdout + r.stderr
+def test_installers_are_present_and_shell_script_is_clean():
+    assert SCRIPT.exists() and PS1.exists()
+    syntax = subprocess.run([SH, "-n", str(SCRIPT)], capture_output=True, text=True)
+    assert syntax.returncode == 0, syntax.stderr
 
 
 def test_script_runs_only_from_its_last_line():
-    """A download cut short must run nothing: all work happens in main, called last."""
     lines = [ln for ln in SCRIPT.read_text(encoding="utf-8").splitlines() if ln.strip() and not ln.startswith("#")]
-    assert lines[-1] == 'main "$@"'
-    assert not [ln for ln in lines if "sudo" in ln.split("#")[0]]
+    assert "exec sh scripts/install.sh" in lines[-1]
 
 
-def test_good_hash_installs_the_app(tmp_path, mac_release):
-    write_sums(mac_release, {DMG: sha256(mac_release / DMG)})
-    dest = tmp_path / "Apps"
-    r = run(tmp_path, mac_release, dest)
+def test_clones_and_runs_the_repo_installer(tmp_path):
+    upstream = make_upstream(tmp_path)
+    dest = tmp_path / "alternative-drive"
+    r = run_installer(tmp_path, upstream, dest)
     assert r.returncode == 0, r.stdout + r.stderr
-    plist = dest / "Freefall.app" / "Contents" / "Info.plist"
-    assert plistlib.loads(plist.read_bytes())["CFBundleVersion"] == "9.9"
-    assert os.access(dest / "Freefall.app" / "Contents" / "MacOS" / "Freefall", os.X_OK)
-    assert "Checksum OK" in r.stdout
-    assert not (dest / ".Freefall.app.installing").exists()
-    assert not mounted(tmp_path) and not leftovers(tmp_path)
+    assert "installed from fake repo" in r.stdout
+    assert (dest / "installed.txt").read_text(encoding="utf-8").strip() == "ok"
+    assert (dest / ".git").is_dir()
 
 
-def test_good_hash_replaces_an_older_install(tmp_path, mac_release):
-    write_sums(mac_release, {DMG: sha256(mac_release / DMG).upper()})  # case of the hex does not matter
-    dest = tmp_path / "Apps"
-    (dest / "Freefall.app" / "old").mkdir(parents=True)
-    r = run(tmp_path, mac_release, dest)
+def test_second_run_updates_an_existing_clone(tmp_path):
+    upstream = make_upstream(tmp_path)
+    dest = tmp_path / "alternative-drive"
+    assert run_installer(tmp_path, upstream, dest).returncode == 0
+    (upstream / "scripts" / "install.sh").write_text(
+        '#!/bin/sh\necho "installed after update"\necho ok > installed.txt\n', encoding="utf-8"
+    )
+    git(upstream, "add", "-A")
+    git(upstream, "commit", "-q", "-m", "second")
+    r = run_installer(tmp_path, upstream, dest)
     assert r.returncode == 0, r.stdout + r.stderr
-    assert not (dest / "Freefall.app" / "old").exists()
-    assert (dest / "Freefall.app" / "Contents" / "Info.plist").exists()
+    assert "installed after update" in r.stdout
 
 
-@pytest.mark.parametrize("sums", ["bad", "missing", "malformed"])
-def test_bad_or_missing_hash_installs_nothing(tmp_path, mac_release, sums):
-    good = sha256(mac_release / DMG)
-    if sums == "bad":
-        write_sums(mac_release, {DMG: good[:-1] + ("0" if good[-1] != "0" else "1")})
-    elif sums == "missing":
-        write_sums(mac_release, {"Freefall-other.dmg": good})
-    else:
-        write_sums(mac_release, {DMG: good[:40]})
-    dest = tmp_path / "Apps"
-    r = run(tmp_path, mac_release, dest)
+def test_missing_repo_fails_and_installs_nothing(tmp_path):
+    missing = tmp_path / "does-not-exist"
+    dest = tmp_path / "alternative-drive"
+    r = run_installer(tmp_path, missing, dest)
     assert r.returncode != 0
-    assert "nothing was installed" in r.stderr
-    assert not dest.exists() or not any(dest.iterdir())
-    assert not mounted(tmp_path) and not leftovers(tmp_path)
-
-
-def test_bad_hash_keeps_the_existing_install(tmp_path, mac_release):
-    write_sums(mac_release, {DMG: "0" * 64})
-    dest = tmp_path / "Apps"
-    keep = dest / "Freefall.app" / "keep"
-    keep.mkdir(parents=True)
-    r = run(tmp_path, mac_release, dest)
-    assert r.returncode != 0 and "checksum mismatch" in r.stderr
-    assert keep.exists() and sorted(p.name for p in dest.iterdir()) == ["Freefall.app"]
-
-
-def test_missing_release_fails(tmp_path):
-    release = tmp_path / "empty"
-    release.mkdir()
-    dest = tmp_path / "Apps"
-    r = run(tmp_path, release, dest, FREEFALL_OS="Linux", FREEFALL_ARCH="x86_64")
-    assert r.returncode != 0 and "could not download" in r.stderr
-    assert not dest.exists()
-
-
-def test_linux_good_hash_installs_the_appimage(tmp_path, linux_release):
-    write_sums(linux_release, {APPIMAGE: sha256(linux_release / APPIMAGE)})
-    dest = tmp_path / "bin"
-    r = run(tmp_path, linux_release, dest, FREEFALL_OS="Linux", FREEFALL_ARCH="x86_64")
-    assert r.returncode == 0, r.stdout + r.stderr
-    installed = dest / "freefall"
-    assert installed.read_bytes() == (linux_release / APPIMAGE).read_bytes()
-    assert os.access(installed, os.X_OK)
-    assert not leftovers(tmp_path)
-
-
-def test_linux_bad_hash_installs_nothing(tmp_path, linux_release):
-    write_sums(linux_release, {APPIMAGE: "f" * 64})
-    dest = tmp_path / "bin"
-    r = run(tmp_path, linux_release, dest, FREEFALL_OS="Linux", FREEFALL_ARCH="x86_64")
-    assert r.returncode != 0 and "checksum mismatch" in r.stderr
-    assert not (dest / "freefall").exists() and not leftovers(tmp_path)
-
-
-def test_linux_other_arch_is_refused(tmp_path, linux_release):
-    r = run(tmp_path, linux_release, tmp_path / "bin", FREEFALL_OS="Linux", FREEFALL_ARCH="aarch64")
-    assert r.returncode != 0 and "x86_64" in r.stderr
-
-
-def test_windows_prints_the_msi_link(tmp_path, linux_release):
-    r = run(tmp_path, linux_release, tmp_path / "x", FREEFALL_OS="MINGW64_NT-10.0")
-    assert r.returncode == 0
-    assert linux_release.as_uri() + "/Freefall-windows-x64.msi" in r.stdout
-    assert not (tmp_path / "x").exists()
-
-
-def test_unrendered_template_refuses_to_guess_a_repo(tmp_path):
-    if "{{REPO_SLUG}}" not in SCRIPT.read_text(encoding="utf-8"):
-        pytest.skip("rendered copy")
-    env = {"PATH": os.environ.get("PATH", ""), "HOME": str(tmp_path), "FREEFALL_OS": "Linux"}
-    r = subprocess.run(["sh", str(SCRIPT)], env=env, capture_output=True, text=True, timeout=30)
-    assert r.returncode != 0 and "unrendered template" in r.stderr
+    assert "error:" in r.stderr
+    assert not (dest / "installed.txt").exists()

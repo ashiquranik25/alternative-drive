@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alternative Drive for Windows: open-source voice and screen agent</title>
+<meta name="description" content="Install and run Alternative Drive on Windows 10 or 11: a free, MIT voice-and-screen computer-use agent with a native Rust client (Windows.Graphics.Capture, UI Automation, background mode, consented drive mode).">
+<link rel="canonical" href="https://ashiqurrahmananik.github.io/alternative-drive/windows/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Alternative Drive">
+<meta property="og:title" content="Alternative Drive for Windows">
+<meta property="og:description" content="The open-source voice and screen agent on Windows 10 and 11. Native Rust client, UI Automation, dry-run by default.">
+<meta property="og:url" content="https://ashiqurrahmananik.github.io/alternative-drive/windows/">
+<meta property="og:image" content="https://ashiqurrahmananik.github.io/alternative-drive/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../" aria-label="Alternative Drive home">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff9a6a"/><stop offset=".55" stop-color="#ff6a35"/><stop offset="1" stop-color="#e8532b"/></linearGradient></defs><rect x="3" y="3" width="58" height="58" rx="15" fill="url(#g)"/><g transform="rotate(40 32 32)"><path d="M32 11.5 L46.5 47 L32 38.6 L17.5 47 Z" fill="#fff"/></g></svg>
+      Alternative Drive
+    </a>
+    <nav aria-label="Main">
+      <a href="../#platforms">Platforms</a>
+      <a href="../#install">Install</a>
+      <a href="../privacy/">Privacy</a>
+      <a class="nav-gh" href="https://github.com/ashiqurrahmananik/alternative-drive">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <article class="wrap">
+    <h1>Alternative Drive for Windows</h1>
+    <p class="lede">A free, open-source (MIT) voice-and-screen computer-use agent for Windows 10 and 11. The brain runs on Python; the native client is a single Rust binary that uses Windows&rsquo; own APIs.</p>
+
+    <div class="verdict">
+      <strong>The short version</strong>
+      <p>Install Python 3.11+ (or uv) and Rust via rustup, run one PowerShell script, and you get the brain, the <code>altdrive</code> command and the <code>altdrive-windows.exe</code> client. It starts in dry-run mode and clicks nothing until you choose otherwise.</p>
+    </div>
+
+    <h2>Requirements</h2>
+    <ul>
+      <li>Windows 10 or 11 (x64).</li>
+      <li>Git for Windows, Python 3.11 or newer (3.12 or 3.13 recommended) or <a href="https://docs.astral.sh/uv/">uv</a>.</li>
+      <li>Rust 1.85 or newer through <a href="https://rustup.rs/">rustup</a> with the MSVC toolchain (Visual Studio Build Tools).</li>
+      <li>An API key for the model you pick, or no key at all with <code>--provider fake:demo</code> or a local model.</li>
+    </ul>
+
+    <h2>Install with one script</h2>
+<pre><code>git clone https://github.com/ashiqurrahmananik/alternative-drive
+cd alternative-drive
+.\scripts\install.ps1</code></pre>
+    <p>The script creates <code>.venv</code>, installs the brain with its pinned dependencies, builds the release client and checks that the <code>altdrive</code> command runs. Add <code>-SkipClient</code> to install only the brain, or <code>-DebugClient</code> for a faster debug build. If PowerShell blocks local scripts, run <code>powershell -ExecutionPolicy Bypass -File .\scripts\install.ps1</code> instead.</p>
+
+    <h2>Try it</h2>
+<pre><code><span class="c"># 1. Scripted dry run: no key, no network, nothing clicked</span>
+.\.venv\Scripts\altdrive.exe run --provider fake:demo --decider local --text "show me a dry run"
+
+<span class="c"># 2. Start the brain (loopback only: ws://127.0.0.1:8765/v1/session)</span>
+.\.venv\Scripts\altdrive.exe serve
+
+<span class="c"># 3. In a second terminal, run the Windows client against it</span>
+.\clients\target\release\altdrive-windows.exe --text "open Notepad and type hello"
+
+<span class="c"># Connection check only, with the fake backends (nothing captured or touched)</span>
+.\clients\target\release\altdrive-windows.exe --fake --text "show me a dry run"</code></pre>
+
+    <h2>Client modes</h2>
+    <div class="table">
+      <table>
+        <thead><tr><th>Flag</th><th>What it does</th></tr></thead>
+        <tbody>
+          <tr><th><code>--mode dry-run</code></th><td>Default. Plans every step on your real screen, prints what it would do and posts nothing.</td></tr>
+          <tr><th><code>--mode guide</code></th><td>Explains and points; the client refuses every acting command itself.</td></tr>
+          <tr><th><code>--mode background</code></th><td>Acts inside the bound app through UI Automation and posted messages. Your pointer and keyboard stay yours.</td></tr>
+          <tr><th><code>--mode drive --consent</code></th><td>Posts real input with <code>SendInput</code>. Refused unless you also pass <code>--consent</code>, and refused while you hold Shift, Ctrl, Alt or Win.</td></tr>
+          <tr><th><code>--private APP</code></th><td>Binds the session to one running app (by executable name, pid plus creation time). Fails closed: no window means no frame.</td></tr>
+          <tr><th><code>--approve</code></th><td>Approves confirmations the brain asks for (sending, deleting, paying, passwords). Without it a headless client denies every confirmation.</td></tr>
+          <tr><th><code>--brain URL</code>, <code>--text</code>, <code>--seconds N</code></th><td>Brain address, the request to run (omit for a connection check), and the task time budget.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note"><b>Esc twice stops everything</b> in every mode, and touching the mouse or keyboard takes over while the agent is acting. If an elevated (administrator) window has focus, Windows does not deliver those keys to a normal process: click a normal window first.</p>
+
+    <h2>What the Windows client does</h2>
+    <ul>
+      <li><b>Capture.</b> Windows.Graphics.Capture monitor item for full screen, or one item per window of the target app in Private mode; D3D11 readback and WIC JPEG, downscaled to 1920 wide.</li>
+      <li><b>Accessibility.</b> UI Automation on the target&rsquo;s windows only, one cache request. Password fields are never read and never acted on by element.</li>
+      <li><b>Acting.</b> Invoke, Toggle, SelectionItem, ExpandCollapse, ValuePattern.SetValue and SetFocus for background mode; tagged SendInput for drive mode.</li>
+      <li><b>Safety.</b> Esc twice and user takeover through low-level keyboard and mouse hooks that never swallow your input. Held keys and buttons are released on stop, takeover and exit.</li>
+      <li><b>Coordinates.</b> Per-monitor DPI aware (v2), so points are physical pixels.</li>
+    </ul>
+
+    <h2>Packaging an MSI</h2>
+    <p><code>clients\windows\packaging\build-msi.ps1</code> builds <code>AltDrive-&lt;version&gt;-x64.msi</code> with WiX 5: the release client, a standalone CPython with the brain installed into it, and <code>altdrive-brain.cmd</code> to start it on loopback. Pass the standalone Python archive URL and its SHA-256; the script builds a file and does not sign, upload or publish it.</p>
+
+    <p><a href="../">Back to the overview</a> &middot; <a href="../linux/">Linux guide</a> &middot; <a href="../macos/">macOS guide</a></p>
+  </article>
+</main>
+
+<footer>
+  <nav class="wrap guides" aria-label="Guides"><a href="../windows/">For Windows</a> &middot; <a href="../linux/">For Linux</a> &middot; <a href="../macos/">For macOS</a> &middot; <a href="../privacy/">What leaves your computer</a></nav>
+  <div class="wrap">
+    <span>Alternative Drive is open source under the MIT license. A cross-platform fork of Freefall, not affiliated with OpenAI.</span>
+    <span><a href="https://github.com/ashiqurrahmananik/alternative-drive">GitHub</a> &middot; <a href="../llms.txt">llms.txt</a> &middot; <a href="../sitemap.xml">Sitemap</a></span>
+  </div>
+</footer>
+</body>
+</html>

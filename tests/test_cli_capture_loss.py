@@ -7,14 +7,14 @@ from types import SimpleNamespace
 import pytest
 from PIL import Image
 
-from freefall import cli, providers
-from freefall.act import backend
-from freefall.act.quartz import DryRunBackend
-from freefall.capture import backends, displays
-from freefall.config import Config
-from freefall.providers.fake import FakeProvider
-from freefall.telemetry import read_run
-from freefall.types import DisplayGeometry
+from altdrive import cli, providers
+from altdrive.act import backend
+from altdrive.act.quartz import DryRunBackend
+from altdrive.capture import backends, displays
+from altdrive.config import Config
+from altdrive.providers.fake import FakeProvider
+from altdrive.telemetry import read_run
+from altdrive.types import DisplayGeometry
 
 
 @pytest.mark.parametrize("when", ["startup", "between turns", "during turn"])
