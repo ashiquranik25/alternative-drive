@@ -7,7 +7,6 @@
 </h1>
 
 <p align="center">
-  <a href="https://github.com/ashiqurrahmananik/alternative-drive/actions/workflows/ci.yml"><img src="https://github.com/ashiqurrahmananik/alternative-drive/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="License: MIT"></a>
   <img src="https://img.shields.io/badge/Windows-10%2B-0078D4?logo=windows11&logoColor=white" alt="Windows 10 or later">
   <img src="https://img.shields.io/badge/Linux-X11%20%26%20Wayland-FCC624?logo=linux&logoColor=black" alt="Linux: X11 and Wayland">
@@ -18,10 +17,6 @@
 
 <p align="center">
   <a href="https://buymeacoffee.com/ashiquranik"><img src="https://img.shields.io/badge/Buy%20Me%20a%20Coffee-support%20this%20project-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=black" alt="Buy Me a Coffee"></a>
-</p>
-
-<p align="center">
-  <img src="assets/altdrive-hook-talk-small.gif" alt="Alternative Drive in motion: you say what you want, and it clicks, types and scrolls in your apps." width="420">
 </p>
 
 **Alternative Drive** is a voice-and-screen computer-use agent for **Windows**, **Linux** and **macOS**, with an optional native menu-bar app on macOS. It works with any model you choose: OpenAI, Anthropic, Google Gemini, OpenRouter, DeepSeek, a local model through Ollama / LM Studio / vLLM, or your ChatGPT plan through the Codex CLI. It streams your screen, starts acting while you are still talking, and hands quick judgments to a fast decision model so the big model only plans.

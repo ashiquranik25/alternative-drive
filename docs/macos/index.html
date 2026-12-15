@@ -1,5 +1,3 @@
-<!doctype html>
-<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -17,27 +15,64 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
+
 <header class="top">
-  <div class="wrap">
+  <div class="nav-in">
     <a class="brand" href="../" aria-label="Alternative Drive home">
-      <svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff9a6a"/><stop offset=".55" stop-color="#ff6a35"/><stop offset="1" stop-color="#e8532b"/></linearGradient></defs><rect x="3" y="3" width="58" height="58" rx="15" fill="url(#g)"/><g transform="rotate(40 32 32)"><path d="M32 11.5 L46.5 47 L32 38.6 L17.5 47 Z" fill="#fff"/></g></svg>
+      <svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="g-nav" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff9a6a"/><stop offset=".55" stop-color="#ff6a35"/><stop offset="1" stop-color="#e8532b"/></linearGradient></defs><rect x="2.9" y="2.9" width="58.2" height="58.2" rx="14.4" fill="url(#g-nav)"/><g transform="rotate(40 32 32)"><path d="M32 11.5 L46.5 47 L32 38.6 L17.5 47 Z" fill="#fff"/></g></svg>
       Alternative Drive
     </a>
-    <nav aria-label="Main">
+    <nav class="nav-links" aria-label="Main">
+      <a href="../#how">How it works</a>
       <a href="../#platforms">Platforms</a>
+      <a href="../#modes">Modes</a>
       <a href="../#install">Install</a>
+      <a href="../#faq">FAQ</a>
       <a href="../privacy/">Privacy</a>
-      <a class="nav-gh" href="https://github.com/ashiqurrahmananik/alternative-drive">GitHub</a>
     </nav>
+    <div class="nav-cta">
+      <a class="btn btn-line btn-sm" href="https://github.com/ashiqurrahmananik/alternative-drive">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.94 5.96 6.56.95-4.75 4.63 1.12 6.54L12 17.5l-5.87 3.08 1.12-6.54L2.5 9.41l6.56-.95z"/></svg>
+        Star on GitHub
+      </a>
+      <a class="btn btn-primary btn-sm" href="../#install">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 20h16"/></svg>
+        Install
+      </a>
+      <button class="menu-btn" type="button" aria-label="Open menu" aria-controls="mobile-menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
   </div>
 </header>
 
-<main>
-  <article class="wrap">
-    <h1>Alternative Drive for macOS</h1>
-    <p class="lede">A free, open-source (MIT) voice-and-screen computer-use agent for macOS 14 or later. A menu-bar app with push to talk, an on-screen companion that shows where it is about to act, and a Python brain that runs on your Mac.</p>
+<div class="mmenu" id="mobile-menu" hidden>
+  <a class="row" href="../#how">How it works <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+  <a class="row" href="../#platforms">Platforms <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+  <a class="row" href="../#modes">Modes <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+  <a class="row" href="../#install">Install <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+  <a class="row" href="../#faq">FAQ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+  <a class="row" href="../privacy/">Privacy <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+  <div class="mdock">
+    <a class="btn btn-primary" href="../#install">Install for your OS</a>
+    <a class="btn btn-line" href="https://github.com/ashiqurrahmananik/alternative-drive">Star on GitHub</a>
+  </div>
+</div>
 
-    <div class="verdict">
+<section class="subhero">
+  <div class="subhero-card">
+    <div class="wrap">
+      <span class="eyebrow">For macOS 14+</span>
+      <h1>Alternative Drive for macOS</h1>
+      <p class="lede">A free, open-source (MIT) voice-and-screen computer-use agent for macOS 14 or later. A menu-bar app with push to talk, an on-screen companion that shows where it is about to act, and a Python brain that runs on your Mac.</p>
+    </div>
+  </div>
+</section>
+
+<main id="main">
+  <article class="wrap">
+<div class="verdict">
       <strong>The short version</strong>
       <p>Install the Command Line Tools and Python 3.11+ (or uv), run <code>make app</code>, and open <code>app/build/AlternativeDrive.app</code>. Onboarding asks for three permissions, lets you pick a model and runs a dry run that clicks nothing.</p>
     </div>
@@ -88,16 +123,48 @@ make test-brain               <span class="c"># Python tests</span>
 make test-all                 <span class="c"># brain, macOS, Windows and Linux clients, protocol</span>
 make dmg                      <span class="c"># dist/AlternativeDrive.dmg with the brain inside</span></code></pre>
 
-    <p><a href="../">Back to the overview</a> &middot; <a href="../windows/">Windows guide</a> &middot; <a href="../linux/">Linux guide</a></p>
+    <nav class="back-row" aria-label="More guides"><a href="../">Back to overview</a> &middot; <a href="../windows/">Windows guide</a> &middot; <a href="../linux/">Linux guide</a> &middot; <a href="../privacy/">Privacy</a></nav>
   </article>
 </main>
 
-<footer>
-  <nav class="wrap guides" aria-label="Guides"><a href="../windows/">For Windows</a> &middot; <a href="../linux/">For Linux</a> &middot; <a href="../macos/">For macOS</a> &middot; <a href="../privacy/">What leaves your computer</a></nav>
-  <div class="wrap">
+<footer class="site-foot">
+  <div class="foot-grid">
+    <div class="foot-brand">
+      <a class="brand" href="../" aria-label="Alternative Drive home">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="g-foot" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff9a6a"/><stop offset=".55" stop-color="#ff6a35"/><stop offset="1" stop-color="#e8532b"/></linearGradient></defs><rect x="2.9" y="2.9" width="58.2" height="58.2" rx="14.4" fill="url(#g-foot)"/><g transform="rotate(40 32 32)"><path d="M32 11.5 L46.5 47 L32 38.6 L17.5 47 Z" fill="#fff"/></g></svg>
+        Alternative Drive
+      </a>
+      <p>Open-source voice-and-screen computer-use agent for Windows, Linux and macOS. Talk, it clicks.</p>
+    </div>
+    <div class="foot-col">
+      <h4>Product</h4>
+      <a href="../#how">How it works</a>
+      <a href="../#platforms">Platforms</a>
+      <a href="../#modes">Modes</a>
+      <a href="../#install">Install</a>
+      <a href="../#faq">FAQ</a>
+    </div>
+    <div class="foot-col">
+      <h4>Guides</h4>
+      <a href="../windows/">For Windows</a>
+      <a href="../linux/">For Linux</a>
+      <a href="../macos/">For macOS</a>
+      <a href="../privacy/">What leaves your computer</a>
+    </div>
+    <div class="foot-col">
+      <h4>Project</h4>
+      <a href="https://github.com/ashiqurrahmananik/alternative-drive">GitHub</a>
+      <a href="https://github.com/ashiqurrahmananik/alternative-drive/blob/main/LICENSE">MIT license</a>
+      <a href="https://buymeacoffee.com/ashiquranik">Buy Me a Coffee</a>
+      <a href="../llms.txt">llms.txt</a>
+      <a href="../sitemap.xml">Sitemap</a>
+    </div>
+  </div>
+  <div class="foot-bottom">
     <span>Alternative Drive is open source under the MIT license. A cross-platform fork of Freefall, not affiliated with OpenAI.</span>
-    <span><a href="https://github.com/ashiqurrahmananik/alternative-drive">GitHub</a> &middot; <a href="../llms.txt">llms.txt</a> &middot; <a href="../sitemap.xml">Sitemap</a></span>
+    <span><a href="https://github.com/ashiqurrahmananik/alternative-drive">GitHub</a> &middot; <a href="https://buymeacoffee.com/ashiquranik">Buy Me a Coffee</a></span>
   </div>
 </footer>
+<script src="../site.js" defer></script>
 </body>
 </html>

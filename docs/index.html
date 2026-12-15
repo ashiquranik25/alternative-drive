@@ -10,16 +10,19 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Alternative Drive">
 <meta property="og:title" content="Alternative Drive: the open-source voice and screen agent for Windows, Linux and macOS">
-<meta property="og:description" content="Talk to your computer. Alternative Drive sees the screen and acts in your apps. Free, MIT, any model, Windows, Linux and macOS.">
+<meta property="og:description" content="Talk. It drives. The free, open-source AI agent for Windows, Linux and macOS. Say it, and it clicks, types and scrolls for you.">
 <meta property="og:url" content="https://ashiqurrahmananik.github.io/alternative-drive/">
 <meta property="og:image" content="https://ashiqurrahmananik.github.io/alternative-drive/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Alternative Drive: the open-source voice and screen agent for Windows, Linux and macOS">
-<meta name="twitter:description" content="Free, MIT, any model. Sees the screen and clicks, types and scrolls in your apps on Windows, Linux and macOS.">
+<meta name="twitter:title" content="Alternative Drive: the open-source voice and screen agent">
+<meta name="twitter:description" content="Talk. It drives. Free, MIT, any model. Sees the screen and clicks, types and scrolls in your apps on Windows, Linux and macOS.">
 <meta name="twitter:image" content="https://ashiqurrahmananik.github.io/alternative-drive/og.png">
+<meta name="theme-color" content="#fcfbf8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b111d" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<script>document.documentElement.classList.add("js");</script>
 <link rel="stylesheet" href="style.css">
 <script type="application/ld+json">
 {
@@ -63,210 +66,588 @@
 </script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
+
 <header class="top">
-  <div class="wrap">
+  <div class="nav-in">
     <a class="brand" href="./" aria-label="Alternative Drive home">
-      <svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff9a6a"/><stop offset=".55" stop-color="#ff6a35"/><stop offset="1" stop-color="#e8532b"/></linearGradient></defs><rect x="3" y="3" width="58" height="58" rx="15" fill="url(#g)"/><path d="M32 13 L47 45 L32 37.5 L17 45 Z" fill="#fff"/></svg>
+      <svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="g-nav" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff9a6a"/><stop offset=".55" stop-color="#ff6a35"/><stop offset="1" stop-color="#e8532b"/></linearGradient></defs><rect x="2.9" y="2.9" width="58.2" height="58.2" rx="14.4" fill="url(#g-nav)"/><g transform="rotate(40 32 32)"><path d="M32 11.5 L46.5 47 L32 38.6 L17.5 47 Z" fill="#fff"/></g></svg>
       Alternative Drive
     </a>
-    <nav aria-label="Main">
+    <nav class="nav-links" aria-label="Main">
+      <a href="#how">How it works</a>
       <a href="#platforms">Platforms</a>
+      <a href="#modes">Modes</a>
       <a href="#install">Install</a>
-      <a href="privacy/">Privacy</a>
-      <a class="nav-gh" href="https://github.com/ashiqurrahmananik/alternative-drive">GitHub</a>
+      <a href="#faq">FAQ</a>
     </nav>
+    <div class="nav-cta">
+      <a class="btn btn-line btn-sm" href="https://github.com/ashiqurrahmananik/alternative-drive">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.94 5.96 6.56.95-4.75 4.63 1.12 6.54L12 17.5l-5.87 3.08 1.12-6.54L2.5 9.41l6.56-.95z"/></svg>
+        Star on GitHub
+      </a>
+      <a class="btn btn-primary btn-sm" href="#install">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 20h16"/></svg>
+        Install
+      </a>
+      <button class="menu-btn" type="button" aria-label="Open menu" aria-controls="mobile-menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
   </div>
 </header>
 
-<main>
-  <section class="hero wrap">
-    <div class="eyebrow">Open source &middot; MIT &middot; Any model</div>
-    <h1>Talk to your computer. It drives.</h1>
-    <p class="lede">Alternative Drive is a voice-and-screen computer-use agent for <b>Windows</b>, <b>Linux</b> and <b>macOS</b>. Say or type what you want, and it sees the screen and clicks, types and scrolls in your apps, with any model you choose.</p>
-    <div class="cta-row">
-      <a class="btn" href="#install">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 20h16"/></svg>
-        Install for your OS
-      </a>
-      <a class="btn ghost" href="https://github.com/ashiqurrahmananik/alternative-drive">
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.94 5.96 6.56.95-4.75 4.63 1.12 6.54L12 17.5l-5.87 3.08 1.12-6.54L2.5 9.41l6.56-.95z"/></svg>
-        View on GitHub
-      </a>
+<div class="mmenu" id="mobile-menu" hidden>
+  <a class="row" href="#how">How it works <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+  <a class="row" href="#platforms">Platforms <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+  <a class="row" href="#modes">Modes <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+  <a class="row" href="#install">Install <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+  <a class="row" href="#faq">FAQ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+  <a class="row" href="privacy/">Privacy <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+  <div class="mdock">
+    <a class="btn btn-primary" href="#install">Install for your OS</a>
+    <a class="btn btn-line" href="https://github.com/ashiqurrahmananik/alternative-drive">Star on GitHub</a>
+  </div>
+</div>
+
+<main id="main">
+  <!-- ================= HERO ================= -->
+  <section class="hero">
+    <div class="hero-card">
+      <div class="hero-copy">
+        <img class="hero-mark" src="assets/altdrive-mark.svg" alt="" width="84" height="84">
+        <h1>Talk. It drives.</h1>
+        <p class="lede">The free, open-source AI agent for <b>Windows</b>, <b>Linux</b> and <b>macOS</b>. Say it, and it clicks, types and scrolls for you.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary btn-lg" href="#install">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 20h16"/></svg>
+            Install for your OS
+          </a>
+          <a class="btn btn-glass btn-lg" href="https://github.com/ashiqurrahmananik/alternative-drive">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.94 5.96 6.56.95-4.75 4.63 1.12 6.54L12 17.5l-5.87 3.08 1.12-6.54L2.5 9.41l6.56-.95z"/></svg>
+            View on GitHub
+          </a>
+        </div>
+        <span class="lead-chip"><i></i>Free &amp; open source &middot; MIT &middot; Any model &middot; No telemetry</span>
+        <p class="platforms-line">
+          <span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 4.5l8-1.1v8.1H3zM12 3.2l9-1.2v9.5h-9zM3 12.5h8v8.1l-8-1.1zM12 12.5h9v9.5l-9-1.2z"/></svg>Windows 10+</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2.5"/><path d="M7 9l3 2.5L7 14M12.5 14H17"/></svg>Linux &middot; X11 &amp; Wayland</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 9h6v6H9z"/><path d="M9 9V6.8A2.8 2.8 0 1 0 6.2 9.6M15 9h2.2a2.8 2.8 0 1 0-2.8-2.8M15 15v2.2a2.8 2.8 0 1 0 2.8-2.8M9 15H6.8A2.8 2.8 0 1 0 9.6 17.8"/></svg>macOS 14+</span>
+        </p>
+      </div>
+
+      <div class="hero-stage">
+        <div class="stage" aria-hidden="true">
+          <div class="stage-bar">
+            <span class="mb-brand"><svg viewBox="0 0 64 64"><defs><linearGradient id="g-bar" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff9a6a"/><stop offset=".55" stop-color="#ff6a35"/><stop offset="1" stop-color="#e8532b"/></linearGradient></defs><rect x="2.9" y="2.9" width="58.2" height="58.2" rx="14.4" fill="url(#g-bar)"/><g transform="rotate(40 32 32)"><path d="M32 11.5 L46.5 47 L32 38.6 L17.5 47 Z" fill="#fff"/></g></svg>Alternative Drive</span>
+            <div class="mb-menu-links"><span>File</span><span>Edit</span><span>View</span><span>Window</span><span>Help</span></div>
+            <div class="mb-right"><span class="pill"><i></i>Screen &rarr; your model</span><span>Dry-run</span></div>
+          </div>
+          <div class="stage-body">
+            <div class="mock-window">
+              <div class="mock-chrome">
+                <span class="mock-dots"><i></i><i></i><i></i></span>
+                <span class="mock-url"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>docs.local/expenses</span>
+              </div>
+              <div class="mock-sheet">
+                <div class="sheet-head">
+                  <div><div class="sheet-title">Expenses &mdash; March</div><div class="sheet-sub">Q1 sheet &middot; 6 rows &middot; saved just now</div></div>
+                  <span class="st paid">Saved</span>
+                </div>
+                <div class="sheet-grid">
+                  <div class="sheet-row head"><span>Vendor</span><span>Invoice</span><span>Amount</span><span>Status</span></div>
+                  <div class="sheet-row"><span>Northwind Supply</span><span>Invoice #2038</span><span>$1,240.00</span><span class="st paid">Paid</span></div>
+                  <div class="sheet-row"><span>Harborline Freight</span><span>Invoice #2039</span><span>$860.00</span><span class="st paid">Paid</span></div>
+                  <div class="sheet-row hi"><span>Brightline Studio</span><span>Invoice #2041</span><span>$3,480.00</span><span class="st due">Due</span></div>
+                  <div class="sheet-row"><span>Copperleaf Print</span><span>Invoice #2044</span><span>$515.00</span><span class="st due">Due</span></div>
+                </div>
+                <div class="menu-pop">
+                  <span><span class="cursor-dot"></span>File menu open</span>
+                  <span class="menu-items"><b>Export as PDF</b><span>Save a copy</span></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="mock-panel">
+              <div class="panel-head">
+                <svg viewBox="0 0 64 64"><defs><linearGradient id="g-panel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff9a6a"/><stop offset=".55" stop-color="#ff6a35"/><stop offset="1" stop-color="#e8532b"/></linearGradient></defs><rect x="2.9" y="2.9" width="58.2" height="58.2" rx="14.4" fill="url(#g-panel)"/><g transform="rotate(40 32 32)"><path d="M32 11.5 L46.5 47 L32 38.6 L17.5 47 Z" fill="#fff"/></g></svg>
+                <b>Alternative Drive</b>
+                <span class="status"><i></i>Listening</span>
+              </div>
+              <div class="prompt-box">
+                <span class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span>
+                <span class="ptext">&ldquo;Find invoice #2041 and export it as PDF&rdquo;<small>said just now &middot; push to talk</small></span>
+              </div>
+              <div class="mode-pills">
+                <span>Dry-run</span><span>Guide</span><span class="on">Background</span><span>Drive</span>
+              </div>
+              <ul class="activity">
+                <li><span class="ok">&#10003;</span><span>Read Expenses &mdash; March</span></li>
+                <li><span class="ok">&#10003;</span><span>Found row 4: Invoice #2041</span></li>
+                <li><span class="ok">&#10003;</span><span>Opened File menu inside the app</span></li>
+                <li><span class="warn">!</span><span>Export as PDF saves a file &mdash; confirm first</span></li>
+              </ul>
+              <div class="confirm-row"><span class="allow">Allow</span><span>Cancel</span></div>
+              <div class="panel-foot"><i></i>Esc twice stops everything &middot; your pointer stays yours</div>
+            </div>
+          </div>
+        </div>
+        <p class="stage-hint">Dry-run by default. It shows where it would act before touching anything.</p>
+      </div>
     </div>
-    <p class="platforms-line">
-      <span><i class="dot"></i>Windows 10+</span>
-      <span><i class="dot"></i>Linux &middot; X11 &amp; Wayland</span>
-      <span><i class="dot"></i>macOS 14+</span>
-    </p>
+  </section>
 
-    <div class="hero-media">
-      <div class="term" role="img" aria-label="Terminal example: you ask Alternative Drive to find the invoice in the open spreadsheet and export it as PDF; the planner replies one command per line and the safety gate asks before anything risky.">
-        <div class="term-bar"><i></i><i></i><i></i><span>altdrive &mdash; dry run</span></div>
-<pre><span class="p">you ▸</span> find the invoice row in the open spreadsheet and export it as PDF
+  <!-- ================= PROVIDERS ================= -->
+  <section class="strip" aria-label="Supported model providers">
+    <div class="strip-card">
+      <p class="strip-title">Works with the model you pick</p>
+      <div class="logo-row">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M12 2.5l2.2 5.3 5.8.5-4.4 3.8 1.3 5.6L12 14.9l-4.9 2.8 1.3-5.6L4 8.3l5.8-.5z"/></svg>OpenAI</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9"/></svg>Anthropic</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M12 3l3 6.5L21 12l-6 2.5L12 21l-3-6.5L3 12l6-2.5z"/></svg>Google Gemini</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c3 3 3 14 0 17M12 3.5c-3 3-3 14 0 17"/></svg>OpenRouter</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M5 8.5C8 8 9 5 12 5s4 3 7 3.5V16c-3 .5-4 3-7 3s-4-3-7-3.5z"/><circle cx="9.5" cy="11" r=".9" fill="currentColor"/><circle cx="14.5" cy="11" r=".9" fill="currentColor"/></svg>Ollama</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2.5"/><path d="M8 21h8M12 17v4M7 9l2.5 2L7 13M12.5 13H17"/></svg>LM Studio</span>
+        <span class="lg-muted"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg>vLLM &amp; any OpenAI-compatible server</span>
+      </div>
+    </div>
+  </section>
 
-<span class="b">plan ▸</span> <span class="y">press</span> ctrl+f
-       <span class="y">type</span> Invoice #2041
-       <span class="y">press</span> escape
-       <span class="y">click</span> File menu
-       <span class="y">click</span> Export as PDF      <span class="d">← asks first: this saves a file</span>
+  <!-- ================= HOW IT WORKS ================= -->
+  <section class="section" id="how">
+    <div class="wrap">
+      <span class="eyebrow">How it works</span>
+      <h2 class="section-title">From your voice to a click, in four steps</h2>
+      <p class="section-lede">One Python brain plans and checks every step. A native client on your OS captures the screen, reads the app and acts only after the safety gate says yes.</p>
+      <div class="steps reveal">
+        <div class="step-card">
+          <div class="step-top"><span class="step-num">01</span><span class="step-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span></div>
+          <h3>You speak or type</h3>
+          <p>Hold push to talk on macOS, or type a request on any OS. Instant commands like &ldquo;scroll down&rdquo; or &ldquo;next tab&rdquo; run locally with no model call.</p>
+          <div class="step-visual"><span class="keys"><span class="kbd">^</span><span class="kbd">Space</span> talk &middot; <span class="kbd">Esc</span><span class="kbd">Esc</span> stop</span></div>
+        </div>
+        <div class="step-card">
+          <div class="step-top"><span class="step-num">02</span><span class="step-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2.5"/><path d="M8 21h8M12 17v4"/></svg></span></div>
+          <h3>Screen, only when it changes</h3>
+          <p>Changed frames are downscaled, timestamped and sent with your request. In Private mode, only the one app you picked is captured and read.</p>
+          <div class="step-visual"><span class="frame-strip"><i></i><i class="on"></i><i></i><i class="on"></i><i></i><small>changed frames only</small></span></div>
+        </div>
+        <div class="step-card">
+          <div class="step-top"><span class="step-num">03</span><span class="step-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M7 9l3 2.5L7 14M12.5 14H17"/></svg></span></div>
+          <h3>The planner writes commands</h3>
+          <p>Your model answers with one command per line, streamed so each step runs as soon as it is written. Any provider, or a local model, in one <code>vendor:model</code> string.</p>
+          <div class="step-visual"><span class="cmd-chips"><span>click</span><span>type</span><span>press</span><span>scroll</span><span>drag</span><span>open</span></span></div>
+        </div>
+        <div class="step-card">
+          <div class="step-top"><span class="step-num">04</span><span class="step-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5.5c0 4.2-2.8 7.6-7 9.5-4.2-1.9-7-5.3-7-9.5V6z"/><path d="M8.5 12l2.4 2.4 4.6-4.8"/></svg></span></div>
+          <h3>The safety gate checks first</h3>
+          <p>Rules and risk checks run in code, not in the model. Sending, deleting, buying, paying or typing a password always asks you first.</p>
+          <div class="step-visual"><span class="shield-line"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Confirm before send, delete or pay</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PLATFORMS ================= -->
+  <section class="section" id="platforms">
+    <div class="wrap">
+      <span class="eyebrow">Every desktop</span>
+      <h2 class="section-title">One brain. A native client on every OS.</h2>
+      <p class="section-lede">The planner, safety gate, MCP server and models live in one Python brain that runs anywhere. Each OS gets a client that captures the screen, reads accessibility and acts with native APIs.</p>
+      <div class="os-grid reveal">
+        <div class="os-card">
+          <div class="os-head">
+            <span class="os-logo"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 4.5l8-1.1v8.1H3zM12 3.2l9-1.2v9.5h-9zM3 12.5h8v8.1l-8-1.1zM12 12.5h9v9.5l-9-1.2z"/></svg></span>
+            <h3>Windows 10 &amp; 11<small>Native Rust client</small></h3>
+            <span class="os-badge">UIA</span>
+          </div>
+          <p>Windows.Graphics.Capture, UI Automation and background input that never moves your pointer. Real input only in drive mode.</p>
+          <ul class="os-list">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Dry-run, guide, background and consented drive</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Private mode binds a single app instance</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Low-level hooks for Esc twice and takeover</li>
+          </ul>
+          <div class="os-cmd">.\scripts\install.ps1</div>
+          <a class="os-link" href="windows/">Windows guide <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+        <div class="os-card">
+          <div class="os-head">
+            <span class="os-logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2.5"/><path d="M7 9l3 2.5L7 14M12.5 14H17"/></svg></span>
+            <h3>Linux<small>Native Rust client</small></h3>
+            <span class="os-badge">Portals</span>
+          </div>
+          <p>X11 Composite capture and AT-SPI over D-Bus; Wayland through ScreenCast and RemoteDesktop portals with PipeWire.</p>
+          <ul class="os-list">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Dry-run, guide, background and consented drive</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Works on GNOME, KDE and wlroots desktops</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>AppImage packaging script included</li>
+          </ul>
+          <div class="os-cmd">scripts/install.sh</div>
+          <a class="os-link" href="linux/">Linux guide <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+        <div class="os-card">
+          <div class="os-head">
+            <span class="os-logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 9h6v6H9z"/><path d="M9 9V6.8A2.8 2.8 0 1 0 6.2 9.6M15 9h2.2a2.8 2.8 0 1 0-2.8-2.8M15 15v2.2a2.8 2.8 0 1 0 2.8-2.8M9 15H6.8A2.8 2.8 0 1 0 9.6 17.8"/></svg></span>
+            <h3>macOS 14+<small>SwiftUI menu-bar app</small></h3>
+            <span class="os-badge">SwiftUI</span>
+          </div>
+          <p>Push to talk, an on-screen companion that shows where it is about to act, and ScreenCaptureKit capture. Voice stays on your Mac.</p>
+          <ul class="os-list">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Dry-run, guide, background and in-app drive</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Accessibility and CGEvent; Private mode included</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Keys in the login Keychain, dry run by default</li>
+          </ul>
+          <div class="os-cmd">make app</div>
+          <a class="os-link" href="macos/">macOS guide <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= MODES ================= -->
+  <section class="section" id="modes">
+    <div class="wrap">
+      <span class="eyebrow">Four modes</span>
+      <h2 class="section-title">From watching to driving, you choose</h2>
+      <p class="section-lede">Every client starts in the safe mode. Acting always passes through the same safety gate, and Esc twice stops everything at once.</p>
+      <div class="modes-layout reveal">
+        <div class="mode-list" role="tablist" aria-label="Modes" aria-orientation="vertical">
+          <button class="mode-btn" type="button" role="tab" id="mtab-dry" aria-controls="mode-dry" aria-selected="true" tabindex="0" data-tab-group="modes" data-tab-target="mode-dry">
+            <span class="mode-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6z"/><circle cx="12" cy="12" r="2.6"/></svg></span>
+            <span><b>Dry-run</b><span>Plans every step and shows where it would act. Touches nothing. Default everywhere.</span></span>
+          </button>
+          <button class="mode-btn" type="button" role="tab" id="mtab-guide" aria-controls="mode-guide" aria-selected="false" tabindex="-1" data-tab-group="modes" data-tab-target="mode-guide">
+            <span class="mode-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3l14 8-6.2 1.8L10 19z"/></svg></span>
+            <span><b>Guide</b><span>Explains, points and draws on screen. Never posts a click or a key.</span></span>
+          </button>
+          <button class="mode-btn" type="button" role="tab" id="mtab-bg" aria-controls="mode-bg" aria-selected="false" tabindex="-1" data-tab-group="modes" data-tab-target="mode-bg">
+            <span class="mode-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2.5"/><path d="M8 21h8M12 17v4"/><path d="M8 11l2.5 2L8 15M13 15h3.5"/></svg></span>
+            <span><b>Background</b><span>Acts inside the chosen app through accessibility APIs while your pointer stays put.</span></span>
+          </button>
+          <button class="mode-btn" type="button" role="tab" id="mtab-drive" aria-controls="mode-drive" aria-selected="false" tabindex="-1" data-tab-group="modes" data-tab-target="mode-drive">
+            <span class="mode-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l4-4 4 4-4 4zM12 12l4-4 4 4-4 4z"/></svg></span>
+            <span><b>Drive</b><span>Moves the real pointer and keyboard. Only with your explicit consent.</span></span>
+          </button>
+        </div>
+
+        <div class="mode-stage">
+          <div class="mode-stage-top"><i></i><b>Alternative Drive</b><span>&middot; your desktop</span><span class="tag">Same gate in every mode</span></div>
+          <div class="mode-panel on" id="mode-dry" role="tabpanel" aria-labelledby="mtab-dry" data-tab-panel="modes">
+            <h3>Dry-run: look before you touch</h3>
+            <p>The default on every platform. It plans each step on your real screen and shows exactly where it would act, then stops without posting a single click.</p>
+            <pre class="term"><span class="b">you ▸</span> find invoice #2041 and export it as PDF
+
+<span class="y">press</span> ctrl+f
+<span class="y">type</span> Invoice #2041
+<span class="y">press</span> escape
+<span class="y">click</span> File menu
+<span class="y">click</span> Export as PDF   <span class="d">← would ask first: saves a file</span>
 <span class="d">dry run: 5 steps planned, nothing was touched.</span></pre>
+            <div class="mode-facts"><span>Default everywhere</span><span>Touches nothing</span><span>Esc twice to stop</span></div>
+          </div>
+          <div class="mode-panel" id="mode-guide" role="tabpanel" aria-labelledby="mtab-guide" data-tab-panel="modes">
+            <h3>Guide: explain, point and draw</h3>
+            <p>It walks you through the task: describes where to click, points at controls and draws on screen. It never posts input, so it is safe to leave on while you learn an app.</p>
+            <pre class="term"><span class="b">you ▸</span> how do I export this sheet as PDF?
+
+<span class="p">guide ▸</span> Open the <span class="y">File</span> menu at the top left, then choose
+         <span class="y">Export as PDF</span>. I am pointing at it now.
+<span class="d">drew a ring around File → Export as PDF; posted nothing.</span></pre>
+            <div class="mode-facts"><span>Never posts input</span><span>Points and draws on screen</span><span>All three OSes</span></div>
+          </div>
+          <div class="mode-panel" id="mode-bg" role="tabpanel" aria-labelledby="mtab-bg" data-tab-panel="modes">
+            <h3>Background: acts inside the app, pointer stays yours</h3>
+            <p>Uses accessibility APIs (UI Automation on Windows, AT-SPI on Linux, Accessibility on macOS) to work inside the app you pick while you keep using your mouse and keyboard.</p>
+            <pre class="term"><span class="b">you ▸</span> find invoice #2041 and export it as PDF
+
+<span class="p">ok ▸</span> read Expenses — March <span class="d">(UI Automation, one app only)</span>
+<span class="p">ok ▸</span> row 4 selected · opened File menu · clicked Export as PDF
+<span class="r">ask ▸</span> this saves a file on your Desktop. Allow? <span class="d">[y/N]</span>
+<span class="d">pointer never moved; touch the keyboard to take over.</span></pre>
+            <div class="mode-facts"><span>No pointer movement</span><span>Bound to one app</span><span>Takeover any time</span></div>
+          </div>
+          <div class="mode-panel" id="mode-drive" role="tabpanel" aria-labelledby="mtab-drive" data-tab-panel="modes">
+            <h3>Drive: real pointer, explicit consent</h3>
+            <p>Moves the real pointer and keyboard, step by step. Refused on Windows and Linux unless you pass <code>--consent</code>; on macOS you turn it on in the app. Confirmations still apply before anything risky.</p>
+            <pre class="term"><span class="b">you ▸</span> open Notepad and type hello
+
+<span class="p">ok ▸</span> moved pointer to Start · typed Notepad · pressed Enter
+<span class="p">ok ▸</span> typed &ldquo;hello&rdquo;
+<span class="d">drive mode · consent given · Esc twice stops everything.</span></pre>
+            <div class="mode-facts"><span>Requires --consent</span><span>Confirmations stay on</span><span>Esc twice releases keys</span></div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="wrap" id="platforms">
-    <h2>One brain. A native client on every OS.</h2>
-    <p class="section-lede">The planner, decision model, safety gate, MCP server and Live mode live in one Python brain that runs anywhere. Each OS has its own client that captures the screen, reads accessibility and acts with native APIs.</p>
-    <div class="grid three">
-      <div class="card">
-        <span class="os">Windows 10+</span>
-        <h3>Native Windows client</h3>
-        <p>Rust client: Windows.Graphics.Capture, UI Automation, background input without moving your pointer, SendInput for drive mode, low-level hooks for Esc twice and takeover.</p>
-        <ul>
-          <li>Dry-run, guide, background and consented drive</li>
-          <li>Private mode binds one app instance</li>
-          <li>MSI packaging script included</li>
-        </ul>
-        <a class="more" href="windows/">Windows guide &rarr;</a>
-      </div>
-      <div class="card">
-        <span class="os">Linux &middot; X11 &amp; Wayland</span>
-        <h3>Native Linux client</h3>
-        <p>Rust client: X11 Composite capture, AT-SPI over D-Bus, XTest for drive mode and XInput2 for Esc twice. On Wayland: ScreenCast and RemoteDesktop portals with PipeWire.</p>
-        <ul>
-          <li>Dry-run, guide, background and consented drive</li>
-          <li>AppImage packaging script included</li>
-          <li>GNOME, KDE and wlroots desktops with portals</li>
-        </ul>
-        <a class="more" href="linux/">Linux guide &rarr;</a>
-      </div>
-      <div class="card">
-        <span class="os">macOS 14+</span>
-        <h3>macOS menu-bar app</h3>
-        <p>SwiftUI app with push-to-talk, an on-screen companion that shows where it is about to act, and Dry-run, Background, Drive and Guide modes.</p>
-        <ul>
-          <li>ScreenCaptureKit capture, Accessibility and CGEvent</li>
-          <li>On-device speech-to-text and spoken replies</li>
-          <li>Onboarding, Keychain storage, dry run by default</li>
-        </ul>
-        <a class="more" href="macos/">macOS guide &rarr;</a>
+  <!-- ================= PRIVACY ================= -->
+  <section class="section" id="privacy">
+    <div class="wrap">
+      <div class="dark-card reveal">
+        <div>
+          <span class="eyebrow">Private by default</span>
+          <h2>Your screen is yours. It stays that way.</h2>
+          <p>Nothing leaves your computer except what the model provider you pick needs for the task. Point it at a local model and nothing leaves at all. No accounts, no telemetry, no analytics.</p>
+          <ul class="priv-list">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Private mode captures and reads only the one app you pick</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Password fields are never read and never acted on</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Keys stay in your OS keychain; runs log to local JSONL</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Local speech keeps your voice on your machine</li>
+          </ul>
+          <div class="cta-row">
+            <a class="btn btn-line" href="privacy/">What leaves your computer</a>
+          </div>
+        </div>
+        <div class="priv-visual" aria-hidden="true">
+          <div class="pv-head"><i></i>What leaves this machine</div>
+          <div class="pv-row"><b>Screen frames</b><span>changed frames &rarr; your provider</span></div>
+          <div class="pv-row"><b>Private mode</b><span>one app only &middot; others stay black</span></div>
+          <div class="pv-row"><b>Telemetry</b><span class="go">none &middot; ever</span></div>
+          <div class="pv-row"><b>Run logs &amp; keys</b><span>stay on this computer</span></div>
+          <div class="pv-row dim"><b>Local model</b><span>nothing leaves at all</span></div>
+        </div>
       </div>
     </div>
-
-    <h2>Four modes, from watching to driving</h2>
-    <p class="section-lede">Every client starts in the safe mode. Acting always passes through the same safety gate, and Esc twice stops everything at once.</p>
-    <div class="modes">
-      <div class="mode"><b>Dry-run</b><span>Plans every step and shows where it would act. Touches nothing. Default everywhere.</span></div>
-      <div class="mode"><b>Guide</b><span>Explains, points and draws on screen. Never posts input.</span></div>
-      <div class="mode"><b>Background</b><span>Acts inside the chosen app through accessibility APIs while your pointer stays put.</span></div>
-      <div class="mode on"><b>Drive</b><span>Moves the real pointer and keyboard. Needs explicit consent in the client.</span></div>
-    </div>
-
-    <h2>How it works</h2>
-    <div class="flow">
-      <div class="step"><b>Screen + voice</b><span>Frames are captured only when the screen changes, downscaled and timestamped.</span></div>
-      <div class="step"><b>Planner model</b><span>Writes one command per line: click, type, press, drag, scroll, open.</span></div>
-      <div class="step hi"><b>Safety gate</b><span>Rules, risk checks and confirmation before sending, deleting, buying or paying.</span></div>
-      <div class="step"><b>Your OS</b><span>The native client runs each line and sends fresh frames back.</span></div>
-    </div>
-
-    <h2>Features</h2>
-    <ul class="features">
-      <li><b>Any model.</b> OpenAI, Anthropic, Google Gemini, OpenRouter, Ollama, LM Studio, vLLM or any OpenAI-compatible server. One <code>vendor:model</code> string picks the planner.</li>
-      <li><b>Safe by default.</b> Dry-run unless you choose otherwise. Confirmations for sending, deleting, paying and passwords are enforced in code, not left to the model.</li>
-      <li><b>Private mode.</b> Capture and accessibility read only the one app you pick; everything else stays black and unread. Password fields are never read.</li>
-      <li><b>Instant commands, no model.</b> "Scroll down", "next tab", "zoom in", "press ctrl+t", "click", "type hello", "open Safari" run in about a millisecond with no model call.</li>
-      <li><b>Streaming planner.</b> Each command line runs the moment the model finishes writing it, so you see progress while it thinks.</li>
-      <li><b>MCP server.</b> <code>altdrive mcp</code> lets other agents such as Claude Code, Codex or Cursor watch the screen, start tasks and send commands through the same gate.</li>
-      <li><b>Local speech.</b> Optional on-device speech-to-text and spoken replies keep your voice on your machine, with no key and no network.</li>
-      <li><b>No telemetry.</b> Runs are recorded to local JSONL only. <code>altdrive replay</code> prints the timing table for any run.</li>
-    </ul>
   </section>
 
-  <section class="wrap" id="install">
-    <h2>Get started</h2>
-    <p class="section-lede">You need Git, Python 3.11+ (or <a href="https://docs.astral.sh/uv/">uv</a>) and, for the Windows and Linux clients, Rust 1.85+ via <a href="https://rustup.rs/">rustup</a>. Nothing is installed system-wide and no API key is needed to try the demo.</p>
+  <!-- ================= COMPARE ================= -->
+  <section class="section" id="why">
+    <div class="wrap">
+      <span class="eyebrow">Why Alternative Drive</span>
+      <h2 class="section-title">One agent for every desktop you use</h2>
+      <p class="section-lede">Free, open source and built to be inspected. Bring your own model and keep the same safety gate on Windows, Linux and macOS.</p>
+      <div class="facts reveal">
+        <div class="fact"><b>3</b><span>desktop platforms, one brain</span></div>
+        <div class="fact"><b>4</b><span>modes behind one safety gate</span></div>
+        <div class="fact"><b>1</b><span>command to try the demo</span></div>
+        <div class="fact"><b>0</b><span>telemetry, accounts or lock-in</span></div>
+      </div>
+      <div class="compare-wrap reveal">
+        <div class="compare">
+          <table>
+            <thead><tr><th scope="col">What matters</th><th scope="col">Alternative Drive</th><th scope="col">Typical single-OS assistant</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Platforms</th><td class="win">Windows, Linux and macOS</td><td>macOS only, or one OS</td></tr>
+              <tr><th scope="row">Models</th><td class="win">Any provider, or a local model</td><td>Usually a fixed cloud model</td></tr>
+              <tr><th scope="row">Modes</th><td class="win">Dry-run, Guide, Background, Drive</td><td>Usually act or nothing</td></tr>
+              <tr><th scope="row">Private mode</th><td class="win">Bound to one app; fails closed</td><td>Rarely offered</td></tr>
+              <tr><th scope="row">Safety gate</th><td class="win">Enforced in code, confirmations on</td><td>Left to the model</td></tr>
+              <tr><th scope="row">Voice</th><td class="win">Push to talk; local speech option</td><td>Usually cloud speech</td></tr>
+              <tr><th scope="row">Other agents</th><td class="win">Built-in MCP server</td><td>Not available</td></tr>
+              <tr><th scope="row">Telemetry</th><td class="win">None</td><td>Often on by default</td></tr>
+              <tr><th scope="row">License</th><td class="win">MIT, free</td><td>Closed source</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
 
-    <h3>Windows 10 or 11 <span class="muted small">(PowerShell)</span></h3>
-<pre><code><span class="c"># 1. Get the project</span>
+  <!-- ================= INSTALL ================= -->
+  <section class="section" id="install">
+    <div class="wrap">
+      <span class="eyebrow">Get started</span>
+      <h2 class="section-title">Running in a couple of minutes</h2>
+      <p class="section-lede">You need Git, Python 3.11+ (or uv) and, for the Windows and Linux clients, Rust 1.85+ via rustup. Nothing is installed system-wide and no API key is needed to try the demo.</p>
+
+      <div class="install-card reveal">
+        <div class="tabs" role="tablist" aria-label="Choose your operating system">
+          <button class="tab-btn" type="button" role="tab" id="itab-win" aria-controls="inst-win" aria-selected="true" tabindex="0" data-tab-group="install" data-tab-target="inst-win">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 4.5l8-1.1v8.1H3zM12 3.2l9-1.2v9.5h-9zM3 12.5h8v8.1l-8-1.1zM12 12.5h9v9.5l-9-1.2z"/></svg>
+            Windows
+          </button>
+          <button class="tab-btn" type="button" role="tab" id="itab-linux" aria-controls="inst-linux" aria-selected="false" tabindex="-1" data-tab-group="install" data-tab-target="inst-linux">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2.5"/><path d="M7 9l3 2.5L7 14M12.5 14H17"/></svg>
+            Linux
+          </button>
+          <button class="tab-btn" type="button" role="tab" id="itab-mac" aria-controls="inst-mac" aria-selected="false" tabindex="-1" data-tab-group="install" data-tab-target="inst-mac">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 9h6v6H9z"/><path d="M9 9V6.8A2.8 2.8 0 1 0 6.2 9.6M15 9h2.2a2.8 2.8 0 1 0-2.8-2.8M15 15v2.2a2.8 2.8 0 1 0 2.8-2.8M9 15H6.8A2.8 2.8 0 1 0 9.6 17.8"/></svg>
+            macOS
+          </button>
+        </div>
+
+        <div class="tab-panel on" id="inst-win" role="tabpanel" aria-labelledby="itab-win" data-tab-panel="install">
+          <h3>Windows 10 or 11 <span class="muted small">(PowerShell)</span></h3>
+          <p>The installer creates <code>.venv</code>, installs the brain with pinned dependencies, builds the release Windows client and checks that <code>altdrive</code> runs. Add <code>-SkipClient</code> for the brain only, or <code>-DebugClient</code> for a faster debug build.</p>
+          <div class="codebox">
+            <button class="copy-btn" type="button" aria-label="Copy Windows install commands"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span>Copy</span></button>
+<pre><code><span class="c"># 1. Clone and install the brain + Windows client</span>
 git clone https://github.com/ashiqurrahmananik/alternative-drive
 cd alternative-drive
-
-<span class="c"># 2. Python brain + Rust client (adds nothing to PATH)</span>
 .\scripts\install.ps1
 
-<span class="c"># 3. Try the demo dry run, then start the brain</span>
+<span class="c"># 2. Try the demo dry run (no key, nothing clicked)</span>
 .\.venv\Scripts\altdrive.exe run --provider fake:demo --decider local --text "show me a dry run"
+
+<span class="c"># 3. Start the brain, then drive it from a second terminal</span>
 .\.venv\Scripts\altdrive.exe serve
-
-<span class="c"># 4. In a second terminal, drive it from the Windows client</span>
 .\clients\target\release\altdrive-windows.exe --text "open Notepad and type hello"</code></pre>
+          </div>
+          <div class="req-line">
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Git for Windows</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Python 3.11+ or uv</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Rust 1.85+ (rustup, MSVC)</span>
+          </div>
+          <div class="install-note"><b>PowerShell blocked the script?</b> Run <code>powershell -ExecutionPolicy Bypass -File .\scripts\install.ps1</code> instead. Client commands live in <code>.\clients\target\release\</code>. Headless clients deny confirmations unless you pass <code>--approve</code>.</div>
+        </div>
 
-    <h3>Linux <span class="muted small">(X11 or Wayland)</span></h3>
-<pre><code><span class="c"># 1. Get the project</span>
+        <div class="tab-panel" id="inst-linux" role="tabpanel" aria-labelledby="itab-linux" data-tab-panel="install">
+          <h3>Linux <span class="muted small">(X11 or Wayland)</span></h3>
+          <p>The script creates <code>.venv</code>, installs the brain with pinned dependencies, builds the release Linux client into <code>clients/target/release/altdrive-linux</code> and checks that <code>altdrive</code> runs. Pass <code>--brain</code> to skip the Rust build.</p>
+          <div class="codebox">
+            <button class="copy-btn" type="button" aria-label="Copy Linux install commands"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span>Copy</span></button>
+<pre><code><span class="c"># 1. Clone and install the brain + Linux client</span>
 git clone https://github.com/ashiqurrahmananik/alternative-drive
 cd alternative-drive
-
-<span class="c"># 2. Python brain + Rust client (release build)</span>
 scripts/install.sh
 
-<span class="c"># 3. Try the demo dry run, then start the brain</span>
+<span class="c"># 2. Try the demo dry run (no key, nothing clicked)</span>
 .venv/bin/altdrive run --provider fake:demo --decider local --text "show me a dry run"
+
+<span class="c"># 3. Start the brain, then drive it from a second terminal</span>
 .venv/bin/altdrive serve
-
-<span class="c"># 4. In a second terminal, drive it from the Linux client</span>
 clients/target/release/altdrive-linux --text "open Files and go to Downloads"</code></pre>
+          </div>
+          <div class="req-line">
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Git</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Python 3.11+ or uv</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Rust 1.85+ (rustup)</span>
+          </div>
+          <div class="install-note"><b>Wayland capture</b> needs <code>libpipewire-0.3-dev</code> and <code>clang</code> for <code>--features pipewire</code>; the plain build covers X11 and the portals over D-Bus. Prefer one line? <code>curl -fsSL https://ashiqurrahmananik.github.io/alternative-drive/install.sh | sh</code> clones into <code>./alternative-drive</code> and runs the installer.</div>
+        </div>
 
-    <h3>macOS 14 or later</h3>
-<pre><code><span class="c"># 1. Get the project and build brain + Alternative Drive.app</span>
+        <div class="tab-panel" id="inst-mac" role="tabpanel" aria-labelledby="itab-mac" data-tab-panel="install">
+          <h3>macOS 14 or later</h3>
+          <p>Builds the Python brain in <code>.venv</code> and the native SwiftUI menu-bar app. Onboarding asks for Screen Recording, Accessibility and Microphone, lets you pick a model and runs a dry run that clicks nothing.</p>
+          <div class="codebox">
+            <button class="copy-btn" type="button" aria-label="Copy macOS install commands"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span>Copy</span></button>
+<pre><code><span class="c"># 1. Clone and build the brain + Alternative Drive.app</span>
 git clone https://github.com/ashiqurrahmananik/alternative-drive
 cd alternative-drive
 make app
 
-<span class="c"># 2. Open the app</span>
+<span class="c"># 2. Open the app (onboarding runs a dry run first)</span>
 open app/build/AlternativeDrive.app</code></pre>
+          </div>
+          <div class="req-line">
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>macOS 14 Sonoma+</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Command Line Tools (Swift 6)</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Python 3.11+ or uv</span>
+          </div>
+          <div class="install-note"><b>Prefer Terminal?</b> Run <code>scripts/install.sh</code> directly: <code>--debug</code> builds faster, <code>--brain</code> installs only the Python brain, <code>--open</code> opens the app when done. No key yet? Pick <b>Demo</b> in the app: it needs no key and no network.</div>
+        </div>
+      </div>
 
-    <p class="note"><b>No key yet?</b> Pick <b>Demo</b> in the app or pass <code>--provider fake:demo</code> on the command line: a scripted model that needs no key and no network. Everything above starts in dry-run mode and clicks nothing.</p>
-
-    <h2>What you can say</h2>
-    <div class="table">
-      <table>
-        <thead><tr><th>Mode</th><th>Windows client</th><th>Linux client</th><th>macOS app</th></tr></thead>
-        <tbody>
-          <tr><th>Dry-run (default)</th><td>Yes</td><td>Yes</td><td>Yes</td></tr>
-          <tr><th>Guide (explain, point, draw)</th><td>Yes</td><td>Yes</td><td>Yes</td></tr>
-          <tr><th>Background (no pointer movement)</th><td>Yes</td><td>Yes</td><td>Yes</td></tr>
-          <tr><th>Drive (real pointer and keyboard)</th><td>With <code>--consent</code></td><td>With <code>--consent</code></td><td>With in-app consent</td></tr>
-          <tr><th>Voice input</th><td>Text now; brain supports WAV and mic</td><td>Text now; brain supports WAV and mic</td><td>Push to talk</td></tr>
-        </tbody>
-      </table>
+      <p class="note" style="margin-top:18px"><b>No key yet?</b> Pick <b>Demo</b> in the app or pass <code>--provider fake:demo</code> on the command line: a scripted model that needs no key and no network. Every setup above starts in dry-run mode and clicks nothing until you choose otherwise.</p>
     </div>
+  </section>
 
-    <h2>Read next</h2>
-    <ul class="links">
-      <li><a href="windows/">Alternative Drive for Windows</a><br><span class="muted small">Requirements, install, modes and what runs where.</span></li>
-      <li><a href="linux/">Alternative Drive for Linux</a><br><span class="muted small">X11 and Wayland support, portals, AppImage packaging.</span></li>
-      <li><a href="macos/">Alternative Drive for macOS</a><br><span class="muted small">Menu-bar app, permissions, on-device speech and the CLI.</span></li>
-      <li><a href="privacy/">What leaves your computer</a><br><span class="muted small">Frames, audio and accessibility text, per provider.</span></li>
-    </ul>
+  <!-- ================= FAQ ================= -->
+  <section class="section" id="faq">
+    <div class="wrap">
+      <span class="eyebrow">Questions</span>
+      <h2 class="section-title">Good to know</h2>
+      <p class="section-lede">Short answers about keys, models, safety and what runs where. Deeper details live in the per-OS guides and the README.</p>
+      <div class="faq-list reveal">
+        <details class="faq-item">
+          <summary>Is it really free?<span class="plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+          <div class="faq-body"><p>Yes. Alternative Drive is open source under the MIT license. You only pay your own model provider for API usage, and nothing at all if you point it at a local model such as Ollama or LM Studio.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Do I need an API key to try it?<span class="plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+          <div class="faq-body"><p>No. Pass <code>--provider fake:demo --decider local</code> on the command line or pick <b>Demo</b> in the macOS app: a scripted planner that needs no key and no network. For real tasks, add a key for your provider or run a local model.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Which models can I use?<span class="plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+          <div class="faq-body"><p>OpenAI, Anthropic, Google Gemini, OpenRouter, Vercel AI Gateway, your ChatGPT plan through the Codex CLI, or a local server (Ollama, LM Studio, vLLM) and any OpenAI-compatible endpoint. One <code>vendor:model</code> string picks the planner and another picks the quick decision model.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Will it click things without asking?<span class="plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+          <div class="faq-body"><p>No. Every client starts in dry-run and touches nothing. Guide never posts input; Background works only inside the bound app through accessibility APIs; Drive moves the real pointer only after explicit consent (<code>--mode drive --consent</code> on Windows and Linux, in-app consent on macOS). Sending, deleting, buying, paying and passwords always pass the confirmation gate.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>How do I stop it in a hurry?<span class="plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+          <div class="faq-body"><p>Press <b>Esc twice</b>. That stops everything at once and releases any held key or button. Touching the mouse or keyboard also takes over while the agent is acting.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Does it work on Wayland?<span class="plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+          <div class="faq-body"><p>Yes. On Wayland the Linux client uses the xdg-desktop-portal ScreenCast, RemoteDesktop and GlobalShortcuts portals. Capture goes through PipeWire when built with <code>--features pipewire</code> (needs <code>libpipewire-0.3-dev</code> and <code>clang</code>); the plain build covers X11 and the portals over D-Bus.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>What does the macOS app add?<span class="plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+          <div class="faq-body"><p>A menu-bar app with push to talk, an on-screen companion that shows where it is about to act, ScreenCaptureKit capture and on-device speech-to-text and spoken replies. Keys live in your login Keychain, and onboarding runs a dry run first.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Where does my screen data go?<span class="plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+          <div class="faq-body"><p>Only to the model provider you configured, and only while a task runs (changed frames, downscaled and timestamped). Private mode limits capture and accessibility to one app and fails closed. There is no telemetry; run logs stay in local JSONL files. See <a href="privacy/">what leaves your computer</a>.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Can other agents drive it?<span class="plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+          <div class="faq-body"><p>Yes. <code>altdrive mcp</code> exposes an MCP server so Claude Code, Codex, Cursor or any MCP client can watch the screen, start tasks and send commands through the same safety gate.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
 
-    <div class="cta-box cta">
-      <h2>Free and open source under the MIT license.</h2>
-      <p>If Alternative Drive is useful to you, star it on GitHub or buy me a coffee. It helps other people find it.</p>
-      <div class="cta-row">
-        <a class="btn" href="https://github.com/ashiqurrahmananik/alternative-drive">Star on GitHub</a>
-        <a class="btn ghost" href="https://buymeacoffee.com/ashiquranik">&#9749; Buy Me a Coffee</a>
+  <!-- ================= FINAL CTA ================= -->
+  <section class="section" id="support">
+    <div class="wrap">
+      <div class="final-cta reveal">
+        <img class="hero-mark" src="assets/altdrive-mark.svg" alt="" width="62" height="62">
+        <h2>Free and open source under the MIT license.</h2>
+        <p>If Alternative Drive saves you time, star it on GitHub or buy me a coffee. It helps other people find it.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary btn-lg" href="https://github.com/ashiqurrahmananik/alternative-drive">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.94 5.96 6.56.95-4.75 4.63 1.12 6.54L12 17.5l-5.87 3.08 1.12-6.54L2.5 9.41l6.56-.95z"/></svg>
+            Star on GitHub
+          </a>
+          <a class="btn btn-line btn-lg" href="https://buymeacoffee.com/ashiquranik">&#9749; Buy Me a Coffee</a>
+        </div>
+        <p class="fine">A cross-platform fork of Freefall &middot; Not affiliated with OpenAI</p>
       </div>
     </div>
   </section>
 </main>
 
-<footer>
-  <nav class="wrap guides" aria-label="Guides"><a href="windows/">For Windows</a> &middot; <a href="linux/">For Linux</a> &middot; <a href="macos/">For macOS</a> &middot; <a href="privacy/">What leaves your computer</a></nav>
-  <div class="wrap">
+<footer class="site-foot">
+  <div class="foot-grid">
+    <div class="foot-brand">
+      <a class="brand" href="./" aria-label="Alternative Drive home">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="g-foot" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff9a6a"/><stop offset=".55" stop-color="#ff6a35"/><stop offset="1" stop-color="#e8532b"/></linearGradient></defs><rect x="2.9" y="2.9" width="58.2" height="58.2" rx="14.4" fill="url(#g-foot)"/><g transform="rotate(40 32 32)"><path d="M32 11.5 L46.5 47 L32 38.6 L17.5 47 Z" fill="#fff"/></g></svg>
+        Alternative Drive
+      </a>
+      <p>Open-source voice-and-screen computer-use agent for Windows, Linux and macOS. Talk, it clicks.</p>
+    </div>
+    <div class="foot-col">
+      <h4>Product</h4>
+      <a href="#how">How it works</a>
+      <a href="#platforms">Platforms</a>
+      <a href="#modes">Modes</a>
+      <a href="#install">Install</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <div class="foot-col">
+      <h4>Guides</h4>
+      <a href="windows/">For Windows</a>
+      <a href="linux/">For Linux</a>
+      <a href="macos/">For macOS</a>
+      <a href="privacy/">What leaves your computer</a>
+    </div>
+    <div class="foot-col">
+      <h4>Project</h4>
+      <a href="https://github.com/ashiqurrahmananik/alternative-drive">GitHub</a>
+      <a href="https://github.com/ashiqurrahmananik/alternative-drive/blob/main/LICENSE">MIT license</a>
+      <a href="https://buymeacoffee.com/ashiquranik">Buy Me a Coffee</a>
+      <a href="llms.txt">llms.txt</a>
+      <a href="sitemap.xml">Sitemap</a>
+    </div>
+  </div>
+  <div class="foot-bottom">
     <span>Alternative Drive is open source under the MIT license. A cross-platform fork of Freefall, not affiliated with OpenAI.</span>
-    <span><a href="https://github.com/ashiqurrahmananik/alternative-drive">GitHub</a> &middot; <a href="https://buymeacoffee.com/ashiquranik">Buy Me a Coffee</a> &middot; <a href="llms.txt">llms.txt</a> &middot; <a href="sitemap.xml">Sitemap</a></span>
+    <span><a href="https://github.com/ashiqurrahmananik/alternative-drive">GitHub</a> &middot; <a href="https://buymeacoffee.com/ashiquranik">Buy Me a Coffee</a></span>
   </div>
 </footer>
+<script src="site.js" defer></script>
 </body>
 </html>
