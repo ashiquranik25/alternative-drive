@@ -1,5 +1,6 @@
 """Per-run bridge from the streaming planner to an acknowledging client."""
 
+import asyncio
 import base64
 import uuid
 from io import BytesIO
@@ -10,7 +11,16 @@ from ..act.quartz import DryRunBackend
 from ..act.executor import Executor, ExecResult
 from ..brain.loop import Brain
 from ..clock import ActionTiming
-from ..commands import COORD_VERBS, ELEMENT_REF_VERBS, GUIDE_VERBS, MUTATING, Command, describe_command, parse_line
+from ..commands import (
+    COORD_VERBS,
+    ELEMENT_REF_VERBS,
+    GUIDE_VERBS,
+    MAX_WAIT_MS,
+    MUTATING,
+    Command,
+    describe_command,
+    parse_line,
+)
 from ..elements import _clean_text
 from ..safety.gate import MODIFIER_KEYS, SafetyGate
 
@@ -188,6 +198,14 @@ class WireSink(Executor):
         if s.mode == "guide" and cmd.verb not in GUIDE_VERBS:
             # The brain refuses these first; this holds even if a caller skips it.
             return ExecResult(cmd, error="guide_mode: Guide never acts")
+        if cmd.verb == "wait":
+            # Pause here in the brain, not on the client: the Windows/Linux
+            # clients acknowledge `wait` as a no-op, which fired every line at
+            # once. Holding this command keeps the next line and the next
+            # planner turn after the pause, as the in-process executor does.
+            ms = min(max(int(cmd.args.get("ms", 0)), 0), MAX_WAIT_MS)
+            await asyncio.sleep(ms / 1000.0)
+            return ExecResult(cmd, posted_t=s.clock.now())
         if cmd.verb == "say":
             await s.emit("say", text=cmd.args["text"])
         if cmd.verb == "task":
