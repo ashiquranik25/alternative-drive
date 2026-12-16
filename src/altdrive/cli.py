@@ -74,6 +74,7 @@ def _key_vendor(spec: str) -> str | None:
         "whisper-local",
         "chatgpt",
         "codex",
+        "opencode",
         "parakeet",
         "canary",
         "whisper",
@@ -432,6 +433,11 @@ def doctor_fixes(
             f"The configured model {cfg.provider} runs on {name}, which is not serving any model{where}. "
             f"Start it ({start}) and load a model{hint}."
         )
+    elif vendor == "opencode" and vendor not in local_up:
+        fixes.append(
+            f"The configured model {cfg.provider} runs on OpenCode, which is not reachable. "
+            "Start OpenCode (or run `opencode serve`) and make sure its local service is up."
+        )
     return fixes
 
 
@@ -592,6 +598,11 @@ def cmd_doctor(args) -> int:
     local = asyncio.run(_local_servers(cfg))
     for vendor, status in local:
         print(f"  {vendor:<18} {status}")
+    from .providers import opencode as opencode_provider
+
+    oc_line, oc_ok = opencode_provider.probe(cfg)
+    print("\nOpenCode (local service, no API key needed):")
+    print(f"  {'opencode':<18} {oc_line}")
     print(f"\nConfigured: provider={cfg.provider} decider={cfg.decider} stt={cfg.stt}")
     selection = (None, None) if sys.platform == "win32" else app_selection()
     for line in selected_key_report(cfg, *selection):
@@ -615,6 +626,8 @@ def cmd_doctor(args) -> int:
     print(f"ChatGPT plan: {plan_line}")
     keys = {v for v in KEY_ENV_FOR if cfg.api_key(v)}
     up = _local_up(local)
+    if oc_ok:
+        up.add("opencode")
     if "signed in with ChatGPT" in plan_line:
         up.add("chatgpt")  # the user's ChatGPT plan is a usable model with no key
     fixes = doctor_fixes(perms, keys, up, cfg, _host_app())

@@ -539,7 +539,7 @@ open app/build/AlternativeDrive.app</code></pre>
         </div>
       </div>
 
-      <p class="note" style="margin-top:18px"><b>No key yet?</b> Pick <b>Demo</b> in the app or pass <code>--provider fake:demo</code> on the command line: a scripted model that needs no key and no network. Every setup above starts in dry-run mode and clicks nothing until you choose otherwise.</p>
+      <p class="note" style="margin-top:18px"><b>No key yet?</b> Pick <b>Demo</b> in the app or pass <code>--provider fake:demo</code> on the command line: a scripted model that needs no key and no network. Already signed in to OpenCode on this computer? <code>--provider opencode:&lt;model&gt;</code> uses its local service with no API key. Every setup above starts in dry-run mode and clicks nothing until you choose otherwise.</p>
     </div>
   </section>
 
@@ -556,11 +556,11 @@ open app/build/AlternativeDrive.app</code></pre>
         </details>
         <details class="faq-item">
           <summary>Do I need an API key to try it?<span class="plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary>
-          <div class="faq-body"><p>No. Pass <code>--provider fake:demo --decider local</code> on the command line or pick <b>Demo</b> in the macOS app: a scripted planner that needs no key and no network. For real tasks, add a key for your provider or run a local model.</p></div>
+          <div class="faq-body"><p>No. Pass <code>--provider fake:demo --decider local</code> on the command line or pick <b>Demo</b> in the macOS app: a scripted planner that needs no key and no network. If OpenCode is already signed in on your computer, <code>--provider opencode:&lt;model&gt;</code> (or just <code>--provider opencode:</code>) uses its local service with no API key and free vision models. For other models, add a key for your provider or run a local Ollama / LM Studio server.</p></div>
         </details>
         <details class="faq-item">
           <summary>Which models can I use?<span class="plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary>
-          <div class="faq-body"><p>OpenAI, Anthropic, Google Gemini, OpenRouter, Vercel AI Gateway, your ChatGPT plan through the Codex CLI, or a local server (Ollama, LM Studio, vLLM) and any OpenAI-compatible endpoint. One <code>vendor:model</code> string picks the planner and another picks the quick decision model.</p></div>
+          <div class="faq-body"><p>OpenAI, Anthropic, Google Gemini, OpenRouter, Vercel AI Gateway, your ChatGPT plan through the Codex CLI, the local OpenCode service (free models, no API key), or a local server (Ollama, LM Studio, vLLM) and any OpenAI-compatible endpoint. One <code>vendor:model</code> string picks the planner and another picks the quick decision model.</p></div>
         </details>
         <details class="faq-item">
           <summary>Will it click things without asking?<span class="plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary>

@@ -255,6 +255,7 @@ Tools: `altdrive_observe`, `altdrive_run_task`, `altdrive_task_status`, `altdriv
 | `deepseek:<model>` | DeepSeek Chat Completions, streamed with thinking off, e.g. `deepseek:deepseek-flash` (`deepseek-v4-pro` cannot read images) |
 | `ollama:<model>`, `lmstudio:<model>`, `vllm:<model>`, `openai-compatible:<model>` | local or self-hosted servers |
 | `chatgpt:` or `chatgpt:<model>` | your ChatGPT plan, no API key: runs the Codex CLI you installed and signed in with (`codex login`), locked down to one tool that returns command lines |
+| `opencode:` or `opencode:<model>` | the OpenCode app/service already running and signed in on this computer, no API key: uses its local API (`127.0.0.1`) and its free vision models, with screenshots sent through OpenCode |
 
 Decision models (`--decider`): `openai:gpt-6-luna` (OpenAI Decisions API), `structured:<provider string>` (JSON answers from any provider above), `jev` (TypeSafe), `jev:openrouter:typesafe/jev-1.14` (Jev through OpenRouter), `local` (offline heuristics, used when no key is set).
 
@@ -314,9 +315,9 @@ While Alternative Drive runs, it streams your screen to the model you pick, like
 
 | Who gets it | What | How often |
 |---|---|---|
-| Your model (OpenRouter, OpenAI, Anthropic, Google, DeepSeek, ...) | Newest frame, task, accessibility text, your notes for the app in use | Once per planning turn |
+| Your model (OpenRouter, OpenAI, Anthropic, Google, DeepSeek, OpenCode, ...) | Newest frame, task, accessibility text, your notes for the app in use | Once per planning turn |
 | Live model (Google by default, or OpenAI) | Voice and screen | While Live is on |
-| Local model (Ollama, LM Studio, vLLM) | Nothing leaves your machine | — |
+| Local model (Ollama, LM Studio, vLLM, `openai-compatible`) | Nothing leaves your machine | — |
 
 Your API keys stay on your machine (login Keychain on macOS, environment variables or OS keyring elsewhere). Run logs and replays stay in local JSONL files under `runs/`. There is no telemetry and no phone-home. Full details: [What leaves your computer](https://ashiqurrahmananik.github.io/alternative-drive/privacy/).
 
@@ -333,7 +334,7 @@ Report vulnerabilities privately; see [SECURITY.md](SECURITY.md).
 
 ## FAQ
 
-**Do I need an API key?** Not to try it: the Demo model (`--provider fake:demo`) is scripted and runs offline, and a local model through Ollama needs no key. For real work, one OpenRouter key gives you most models; OpenAI, Anthropic and Gemini keys work directly.
+**Do I need an API key?** Not to try it: the Demo model (`--provider fake:demo`) is scripted and runs offline, and a local model through Ollama needs no key. If OpenCode is already signed in on your computer, `--provider opencode:<model>` (or just `--provider opencode:`) uses its local service with no API key too. For real work with other clouds, one OpenRouter key gives you most models; OpenAI, Anthropic and Gemini keys work directly.
 
 **Where do my keys go?** On macOS the app keeps them in your login Keychain and passes the ones the brain needs to the brain it starts. A brain you start yourself, and the command line, read your environment instead. Keys are never written to files or logs, and provider errors that echo a key back are scrubbed before they are shown or logged.
 
